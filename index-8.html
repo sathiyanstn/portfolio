@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<!--
+  THE ENGINEER OPERATING SYSTEM (Engineer OS)
+  A personal portfolio presented as a futuristic engineering command centre. One self-contained page:
+  HTML, CSS, vanilla JS and inline SVG only. No libraries, web fonts, images or network requests.
+
+  This single file is the whole page and its source: edit it directly (no build step, see README.md).
+  All portfolio text lives in ONE place: the window.PORTFOLIO object (first script block, search "PORTFOLIO DATA").
+
+  Apps (sidebar order, also the hash routes):
+    #dashboard  Dashboard        multi-panel overview: identity, career flow, arsenal, capabilities,
+                                 analytics (SVG charts), professional activity, command console
+    #about      About.exe        introduction, philosophy, background, objectives
+    #career     Career.exe       expandable career timeline
+    #skills     Skills.exe       category explorer (tabs)
+    #projects   Projects.exe     project cards with a detail window (modal)
+    #leadership Leadership.exe   leadership and collaboration areas
+    #resume     Resume.pdf       configurable resume file (person.resumeUrl)
+    #contact    Contact.exe      email, phone, LinkedIn, GitHub, website
+
+  Content rules: text in [square brackets] is a placeholder and shows with a dashed underline.
+  Empty URLs show as disabled buttons, never as fake links. Charts are labelled "Illustrative"
+  while their source data still holds placeholders. Nothing is invented.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1318">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Portfolio of Sathiyan Rameswaran, Senior Application Developer in Toronto, Canada.">
+<script>
+  /* Theme before first paint: the visitor's choice, else their system setting (light: Meadow, dark: Slate) */
+  (function () { var t; try { t = localStorage.getItem('stn-theme'); } catch (e) {}
+    if (t !== 'meadow' && t !== 'slate') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'meadow' : 'slate';
+    document.documentElement.setAttribute('data-theme', t); })();
+</script>
+<link rel="icon" href="data:image/png;base64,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">
+<title>Sathiyan Rameswaran · Portfolio</title>
+<style>
+/* =========================================================================================
+   1. Tokens
+   ========================================================================================= */
+:root{
+  /* Soft ink-slate dark theme: no pure black or white (less glare), two calm accents.
+     --gold  = primary accent (calm blue): active state, headings, focus, links.
+     --emerald = warm accent (apricot): "current", key numbers, dates.
+     Blue and orange stay distinct for the common kinds of colour blindness. */
+  --bg:#0e1318; --bg2:#131a22;
+  --panel:rgba(24,32,42,.86); --panel2:rgba(29,38,50,.92); --inset:rgba(14,19,25,.55);
+  --line:rgba(150,172,200,.16); --line-strong:rgba(150,172,200,.34);
+  --gold-line:rgba(138,180,248,.32); --gold-line-strong:rgba(138,180,248,.6);
+  --emerald:#f2b880; --cyan:#a8c7fa; --teal:#5f7a99; --gold:#8ab4f8; --amber:#e0a86e;
+  --text:#e6eaf0; --muted:#aab5c3; --dim:#8693a3;
+  --glow:0 1px 0 rgba(138,180,248,.03) inset, 0 8px 24px rgba(4,8,14,.28);
+  --glow-gold:0 0 0 1px rgba(138,180,248,.06), 0 8px 26px rgba(4,8,14,.3);
+  --r:14px; --r-sm:9px;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular","Cascadia Code","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --side:232px; --top:64px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  /* colour channels used with rgba(var(--x-rgb), alpha); each theme sets its own */
+  --acc-rgb:138,180,248; --warm-rgb:242,184,128; --tint-rgb:170,190,215; --line-rgb:150,172,200; --shade-rgb:4,8,14;
+  --surf0-rgb:13,18,24; --surf1-rgb:21,28,37; --surf2-rgb:29,38,50;
+  --text2:#cfd7e1; --acc-ink:#dce8fd; --acc-hi:#a8c7fa; --ok:#7fd3a8; --on-acc:#0e1318; --dot:#3a4657; --err:#ff9f86;
+  --bar-a:#8ab4f8; --bar-b:#f2b880; --leaf:#7fd3a8; --sun:#f2d27a;
+}
+/* Meadow: a light, natural theme (sky, grass, brick and sunshine on warm cream). Every text colour passes WCAG AA. */
+[data-theme="meadow"]{
+  color-scheme:light;
+  --bg:#f7f3e6; --bg2:#dff0fb;
+  --panel:rgba(255,253,247,.94); --panel2:rgba(255,255,255,.97); --inset:rgba(247,244,234,.85);
+  --line:rgba(70,100,85,.18); --line-strong:rgba(70,100,85,.34);
+  --gold-line:rgba(31,111,178,.30); --gold-line-strong:rgba(31,111,178,.55);
+  --emerald:#c2410c; --cyan:#1a5f99; --teal:#5b8c5a; --gold:#1f6fb2; --amber:#a16207;
+  --text:#1d2b36; --muted:#465763; --dim:#5d6b76;
+  --glow:0 1px 2px rgba(40,60,50,.06), 0 6px 18px rgba(40,60,50,.08);
+  --glow-gold:0 0 0 1px rgba(31,111,178,.06), 0 8px 22px rgba(40,60,50,.10);
+  --acc-rgb:31,111,178; --warm-rgb:194,65,12; --tint-rgb:60,100,80; --line-rgb:70,100,85; --shade-rgb:40,60,50;
+  --surf0-rgb:250,247,238; --surf1-rgb:255,253,247; --surf2-rgb:255,255,255;
+  --text2:#2c3b46; --acc-ink:#174f80; --acc-hi:#155a94; --ok:#2e7d32; --on-acc:#ffffff; --dot:#c9d3cc; --err:#b42318;
+  --bar-a:#3f9142; --bar-b:#e0a100; --leaf:#2e7d32; --sun:#f2b705;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:
+    radial-gradient(1200px 700px at 12% -10%, rgba(var(--acc-rgb),.08), transparent 60%),
+    radial-gradient(900px 600px at 105% 110%, rgba(var(--warm-rgb),.06), transparent 60%),
+    linear-gradient(180deg, var(--bg2), var(--bg));
+  color:var(--text); font:15.5px/1.6 var(--sans); -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+}
+/* faint engineering grid behind everything */
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:linear-gradient(rgba(var(--line-rgb),.03) 1px, transparent 1px),linear-gradient(90deg, rgba(var(--line-rgb),.03) 1px, transparent 1px);
+  background-size:32px 32px;
+  mask-image:radial-gradient(ellipse at center, #000 30%, transparent 85%);
+  -webkit-mask-image:radial-gradient(ellipse at center, #000 30%, transparent 85%);
+}
+a{color:var(--cyan)}
+button,input{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.25;font-weight:650}
+p{margin:0 0 .7em}
+ul{margin:0;padding-left:1.1em}
+li{margin:.2em 0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.mono{font-family:var(--mono)}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Visible focus everywhere (keyboard users) */
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+/* Placeholder text: dashed underline so nobody mistakes it for real content */
+.ph{border-bottom:1px dashed rgba(var(--acc-rgb),.75);color:var(--text2);cursor:help}
+
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--gold);color:var(--on-acc);padding:8px 14px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+
+/* =========================================================================================
+   2. OS shell: framed device on desktop, full bleed on small screens
+   ========================================================================================= */
+.os{
+  position:relative; z-index:1; height:100vh; height:100dvh;
+  display:grid; grid-template-columns:var(--side) 1fr; grid-template-rows:var(--top) 1fr;
+  grid-template-areas:"side top" "side main";
+}
+@media (min-width:1100px){
+  .os{
+    height:calc(100dvh - 28px); margin:14px; border-radius:22px;
+    border:1px solid var(--line-strong);
+    box-shadow:0 24px 70px rgba(var(--shade-rgb),.5);
+    background:rgba(var(--surf0-rgb),.6); overflow:hidden;
+  }
+  /* gold accent strokes on the frame, as in the reference */
+  .os::before,.os::after{content:"";position:absolute;height:2px;border-radius:2px;pointer-events:none;z-index:3;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+  .os::before{top:-1px;left:18%;width:22%}
+  .os::after{bottom:-1px;right:14%;width:26%;background:linear-gradient(90deg,transparent,var(--emerald),transparent);opacity:.55}
+}
+
+/* ---------- Sidebar ---------- */
+.side{
+  grid-area:side; display:flex; flex-direction:column; gap:6px; padding:16px 12px;
+  background:linear-gradient(180deg, rgba(var(--surf1-rgb),.94), rgba(var(--surf0-rgb),.94));
+  border-right:1px solid var(--line); min-height:0; overflow-y:auto;
+}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 16px;border-bottom:1px solid var(--line);margin-bottom:8px;text-decoration:none;color:var(--text);border-radius:10px}
+.brand .logo{width:44px;height:44px;flex:none;display:none}
+.no-logo .brand .logo{display:block}
+.no-logo .logo-mark{display:none!important}
+.brand b{display:block;font:650 14.5px/1.25 var(--sans);color:var(--text);letter-spacing:.01em}
+.brand small{display:block;font:12px/1.35 var(--sans);color:var(--muted);margin-top:3px}
+.nav{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.nav li{margin:0}
+.nav a{
+  display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--muted);
+  border:1px solid transparent; position:relative; transition:background .2s, color .2s, border-color .2s;
+}
+.nav a:hover{color:var(--text);background:rgba(var(--tint-rgb),.06)}
+.nav a[aria-current="page"]{
+  color:var(--gold); background:linear-gradient(90deg, rgba(var(--acc-rgb),.14), rgba(var(--acc-rgb),.02));
+  border-color:var(--gold-line);
+}
+.nav a[aria-current="page"]::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--gold)}
+.nav .lbl{font-size:14px}
+.nav .file{margin-left:auto;font:10.5px var(--mono);color:var(--dim)}
+.nav a[aria-current="page"] .file{color:rgba(var(--acc-rgb),.75)}
+.side-foot{margin-top:auto;padding:12px 8px 0;border-top:1px solid var(--line);font:11.5px/1.6 var(--mono);color:var(--dim)}
+.side-foot kbd{font:inherit;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+
+/* ---------- Top bar ---------- */
+.top{
+  grid-area:top; display:flex; align-items:center; gap:12px; padding:0 18px;
+  border-bottom:1px solid var(--line); background:rgba(var(--surf1-rgb),.8); min-width:0;
+}
+.crumb{display:flex;align-items:baseline;gap:10px;min-width:0}
+.crumb h1{font:600 17px var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb .path{font:12px var(--mono);color:var(--dim);white-space:nowrap}
+.top .spacer{flex:1}
+.top-actions{display:flex;align-items:center;gap:8px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:6px 12px;border-radius:9px;
+  border:1px solid var(--line-strong);background:rgba(var(--tint-rgb),.06);color:var(--text);cursor:pointer;text-decoration:none;
+  font-size:13.5px;font-weight:550;white-space:nowrap;transition:background .2s, border-color .2s, box-shadow .2s, transform .2s;
+}
+.btn:hover{background:rgba(var(--tint-rgb),.12)}
+.btn.gold{border-color:var(--gold-line-strong);background:rgba(var(--acc-rgb),.1);color:var(--acc-ink)}
+.btn.gold:hover{background:rgba(var(--acc-rgb),.16)}
+.btn.solid{background:var(--gold);color:var(--on-acc);border-color:transparent;font-weight:700}
+.btn.solid:hover{background:var(--acc-hi)}
+.btn.icon{padding:0;width:36px}
+.btn[aria-disabled="true"],.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;background:transparent}
+.status{display:inline-flex;align-items:center;gap:7px;font:11.5px var(--mono);color:var(--muted);padding:5px 10px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.menu-btn{display:none}
+
+/* ---------- Main area ---------- */
+.main{grid-area:main;overflow-y:auto;overflow-x:hidden;min-width:0;min-height:0;scroll-behavior:smooth;padding:18px 20px 28px}
+.app{animation:appIn .35s var(--ease)}
+.app[hidden]{display:none}
+@keyframes appIn{from{opacity:0}to{opacity:1}}
+
+/* =========================================================================================
+   3. Panels (the glowing glass cards)
+   ========================================================================================= */
+.panel{
+  position:relative; background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
+  border-radius:var(--r); box-shadow:var(--glow); padding:14px 16px 16px; min-width:0;
+}
+.panel.gold{border-color:var(--gold-line);box-shadow:var(--glow-gold)}
+/* corner ticks */
+.panel::before{content:"";position:absolute;top:-1px;left:16px;width:42px;height:2px;border-radius:2px;background:var(--emerald);opacity:.8}
+.panel.gold::before{background:var(--gold)}
+.ph-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;min-width:0}
+.ph-head h2,.ph-head h3{font:650 12.5px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+
+.ph-head .tag{margin-left:auto;font:10.5px var(--mono);color:var(--dim);letter-spacing:.06em;white-space:nowrap}
+.ph-head .tag.warn{color:var(--gold);border:1px solid var(--gold-line);border-radius:999px;padding:2px 8px}
+.ph-head a.more,.ph-head button.more{margin-left:auto;font:11.5px var(--mono);color:var(--cyan);background:none;border:0;cursor:pointer;text-decoration:none;padding:2px 4px}
+.ph-head .tag + .more{margin-left:8px}
+.sub{color:var(--muted);font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.chip{display:inline-flex;align-items:center;gap:6px;font:12.5px var(--sans);padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:rgba(var(--tint-rgb),.05);color:var(--text2)}
+.chip.gold{border-color:var(--gold-line);background:rgba(var(--acc-rgb),.06);color:var(--text)}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:13.5px}
+.kv dt{color:var(--dim);font:12.5px var(--sans);padding-top:2px}
+.kv dd{margin:0}
+
+/* Window chrome for the .exe apps */
+.win{border:1px solid var(--line-strong);border-radius:14px;background:rgba(var(--surf1-rgb),.62);box-shadow:var(--glow);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(var(--tint-rgb),.08),transparent)}
+.win-bar .dots{display:flex;gap:6px}
+.win-bar .dots i{width:9px;height:9px;border-radius:50%;background:var(--dot)}
+.win-bar .dots i:first-child{background:var(--gold)}
+.win-bar .dots i:nth-child(2){background:var(--emerald)}
+.win-bar .name{font:600 12.5px var(--mono);color:var(--gold);letter-spacing:.08em}
+.win-bar .loc{margin-left:auto;font:11.5px var(--mono);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win-body{padding:20px}
+.win-body > h2{font-size:24px;margin-bottom:6px}
+.lead{font-size:16.5px;line-height:1.65;color:var(--text2);max-width:75ch}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.note{font:12.5px/1.55 var(--sans);color:var(--dim);margin-top:10px}
+
+/* =========================================================================================
+   4. Dashboard
+   ========================================================================================= */
+.launcher{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.launch{
+  display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:12px;cursor:pointer;
+  border:1px solid var(--line);background:rgba(var(--surf1-rgb),.72);color:var(--text);text-decoration:none;text-align:center;
+  transition:border-color .2s, transform .2s, box-shadow .2s, background .2s;
+}
+.launch:hover{border-color:var(--line-strong);transform:translateY(-2px);box-shadow:0 8px 22px rgba(var(--shade-rgb),.35);background:rgba(var(--tint-rgb),.06)}
+.launch .ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;border:1px solid var(--gold-line);color:var(--gold);background:radial-gradient(circle at 30% 20%,rgba(var(--acc-rgb),.2),rgba(var(--acc-rgb),.03))}
+.launch:nth-child(even) .ico{color:var(--emerald);border-color:rgba(var(--warm-rgb),.4);background:radial-gradient(circle at 30% 20%,rgba(var(--warm-rgb),.18),rgba(var(--warm-rgb),.03))}
+.launch .ico svg.i{width:20px;height:20px}
+.launch b{font:600 12.5px var(--sans);letter-spacing:.01em}
+.dash{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:16px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.span-all{grid-column:1/-1}
+
+/* Identity */
+.ident{display:flex;gap:14px;align-items:flex-start}
+.avatar{width:64px;height:64px;flex:none;border-radius:50%;display:grid;place-items:center;position:relative;font:700 20px var(--sans);color:var(--gold)}
+.avatar svg{position:absolute;inset:0;width:100%;height:100%}
+.ident .nm{font-size:20px;font-weight:650;line-height:1.25;margin:0 0 2px}
+.ident .role{color:var(--gold);font-weight:600;font-size:14px}
+.ident .loc{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;margin-top:4px}
+.ident .loc svg.i{width:14px;height:14px}
+.intro{margin:12px 0 10px;color:var(--text2);font-size:14.5px}
+.avail{display:inline-flex;align-items:center;gap:7px;font:12.5px var(--sans);color:var(--emerald);margin-bottom:10px}
+.avail i{width:7px;height:7px;border-radius:50%;background:var(--emerald)}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lbl-mini{font:600 11px var(--sans);color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin:10px 0 6px}
+
+/* Career flow (vertical flowchart like the reference) */
+.flow{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;align-items:stretch}
+.flow li{margin:0;position:relative}
+.flow li + li{margin-top:22px}
+.flow li + li::before{content:"";position:absolute;left:50%;top:-20px;height:16px;width:1px;background:var(--line-strong)}
+.flow li + li::after{content:"";position:absolute;left:calc(50% - 4px);top:-8px;border:4px solid transparent;border-top-color:var(--line-strong)}
+.node{
+  width:100%;text-align:left;cursor:pointer;display:block;padding:9px 12px;border-radius:9px;border:1px solid var(--line-strong);
+  background:rgba(var(--tint-rgb),.05);transition:background .2s, box-shadow .2s;
+}
+.node:hover{background:rgba(var(--tint-rgb),.1)}
+.node.now{border-color:rgba(var(--warm-rgb),.55);background:rgba(var(--warm-rgb),.07)}
+.node b{display:block;font-size:13.5px}
+.node span{display:block;font:12px var(--sans);color:var(--muted)}
+.node .badge{display:inline-block;font:10px var(--mono);color:var(--on-acc);background:var(--emerald);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.stat{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--inset)}
+.stat b{display:block;font:700 22px var(--sans);color:var(--emerald)}
+.stat span{font:12px var(--sans);color:var(--dim)}
+.milestones{list-style:none;padding:0;margin:12px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.milestones li{display:flex;gap:10px;font-size:13.5px}
+.milestones time{font:600 12.5px var(--sans);color:var(--emerald);flex:none;min-width:58px}
+
+/* Arsenal tiles */
+.arsenal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{
+  display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;padding:11px 12px;border-radius:10px;
+  border:1px solid var(--line);background:var(--inset);transition:border-color .2s, background .2s, transform .2s;
+}
+.tile:hover{border-color:var(--line-strong);background:rgba(var(--tint-rgb),.06);transform:translateY(-1px)}
+
+.tile .t-head{display:flex;align-items:center;gap:9px}
+.tile .t-ico{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;border:1px solid var(--gold-line);color:var(--gold)}
+
+.tile b{font-size:13.5px}
+.tile .count{margin-left:auto;font:12px var(--sans);color:var(--dim)}
+.tile .chips .chip{font-size:11.5px;padding:2px 8px}
+
+/* Capabilities */
+.caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.cap{margin:0;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--inset)}
+.cap .c-ico{color:var(--emerald);margin-bottom:6px}
+.cap b{display:block;font-size:13.5px;margin-bottom:3px}
+.cap p{font-size:13px;color:var(--muted);margin:0}
+
+/* Charts */
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:var(--sans);font-size:10.5px;fill:var(--muted)}
+.chart .axis{stroke:rgba(var(--line-rgb),.25);stroke-width:1}
+.chart .grid{stroke:rgba(var(--line-rgb),.08);stroke-width:1}
+.chart-cap{font:12px/1.5 var(--sans);color:var(--dim);margin:6px 0 0}
+.chart-block + .chart-block{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.chart-title{font:600 13px var(--sans);color:var(--text);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.chart-title .tag{margin-left:auto;font:10px var(--mono);color:var(--gold);border:1px solid var(--gold-line);border-radius:999px;padding:1px 7px}
+.donut-wrap{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center}
+.legend{list-style:none;padding:0;margin:0;font-size:12px}
+.legend li{display:flex;align-items:center;gap:7px;margin:3px 0}
+.legend i{width:9px;height:9px;border-radius:2px;flex:none}
+.legend span{flex:1;min-width:0;color:var(--muted)}
+.legend b{font:600 11.5px var(--mono)}
+
+/* Accordions (activity, career, leadership) */
+.acc{display:flex;flex-direction:column;gap:8px}
+.acc-item{border:1px solid var(--line);border-radius:10px;background:var(--inset);overflow:hidden}
+.acc-item.gold{border-color:var(--gold-line)}
+.acc-btn{
+  width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;background:none;border:0;cursor:pointer;text-align:left;
+}
+.acc-btn:hover{background:rgba(var(--tint-rgb),.05)}
+.acc-btn .t{flex:1;min-width:0}
+.acc-btn .t b{display:block;font-size:14px}
+.acc-btn .t span{display:block;font:12.5px var(--sans);color:var(--muted)}
+.acc-btn .t span.chip{display:inline-flex;font:600 10.5px var(--sans);color:var(--emerald);border-color:rgba(var(--warm-rgb),.5);background:rgba(var(--warm-rgb),.08);margin-left:6px}
+.acc-btn .chev{transition:transform .25s var(--ease);color:var(--muted)}
+.acc-btn[aria-expanded="true"] .chev{transform:rotate(180deg);color:var(--gold)}
+.acc-body{padding:2px 14px 14px;font-size:14px}
+.acc-body[hidden]{display:none}
+.acc-body ul{color:var(--text2)}
+
+/* Console (terminal) */
+.term{border:1px solid var(--line-strong);border-radius:12px;background:rgba(var(--surf0-rgb),.88);font:13px/1.55 var(--mono);overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);color:var(--muted);font-size:11.5px}
+.term-bar b{color:var(--gold);letter-spacing:.08em}
+.term-out{height:190px;overflow-y:auto;padding:10px 12px;color:var(--text2);white-space:pre-wrap;word-break:break-word}
+.term-out .cmd{color:var(--gold)}
+.term-out .err{color:var(--err)}
+.term-out .muted{color:var(--dim)}
+.term-out button.lnk{background:none;border:0;padding:0;color:var(--cyan);text-decoration:underline;cursor:pointer;font:inherit}
+.term-in{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--line)}
+.term-in label{color:var(--emerald);white-space:nowrap}
+.term-in input{flex:1;min-width:0;background:transparent;border:0;color:var(--text);font:inherit;caret-color:var(--gold);padding:4px 0}
+.term-in input::placeholder{color:var(--dim)}
+.term-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
+.term-chips button{font:11.5px var(--mono);padding:3px 9px;border-radius:6px;border:1px solid var(--line);background:rgba(var(--tint-rgb),.05);cursor:pointer;color:var(--text2)}
+.term-chips button:hover{border-color:var(--line-strong);background:rgba(var(--tint-rgb),.12)}
+
+/* =========================================================================================
+   5. Apps
+   ========================================================================================= */
+/* Career timeline */
+.timeline{list-style:none;margin:0;padding:0 0 0 26px;position:relative}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--emerald),var(--gold),rgba(var(--acc-rgb),.1))}
+.timeline > li{position:relative;margin:0 0 14px}
+.timeline > li::before{content:"";position:absolute;left:-23px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--emerald);}
+.timeline > li.now::before{border-color:var(--emerald);background:var(--emerald)}
+.role-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 12px}
+.role-meta div{border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+.role-meta dt{font:600 10.5px var(--sans);color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.role-meta dd{margin:0;font-size:13.5px}
+.sec-lbl{font:650 11px var(--sans);color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin:12px 0 6px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+
+/* Skills explorer */
+.skills-x{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px}
+.tabs{display:flex;flex-direction:column;gap:6px}
+.tab{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--inset);
+  cursor:pointer;text-align:left;color:var(--muted);transition:all .2s;
+}
+.tab:hover{color:var(--text);border-color:var(--line-strong)}
+.tab[aria-selected="true"]{color:var(--gold);border-color:var(--gold-line-strong);background:rgba(var(--acc-rgb),.08)}
+.tab .n{margin-left:auto;font:12px var(--sans);color:var(--dim)}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.skill{margin:0;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--inset);transition:border-color .2s, transform .2s}
+.skill:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+.skill b{display:block;font:600 14.5px var(--sans);color:var(--text);margin-bottom:4px}
+.skill p{margin:0;font-size:13.5px;color:var(--muted)}
+
+/* Projects */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.proj{display:flex;flex-direction:column;gap:8px}
+.proj h3{font-size:16px}
+.proj .tagline{color:var(--muted);font-size:13.5px;margin:0}
+.proj dl{margin:0;font-size:13.5px}
+.proj dt{font:650 10.5px var(--sans);color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+.proj dd{margin:2px 0 0;color:var(--text2)}
+.proj .actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:6px}
+
+/* Leadership */
+.lead-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.lead-card .l-ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--gold-line-strong);color:var(--gold);margin-bottom:8px}
+.lead-card h3{font-size:15px;margin-bottom:6px}
+.lead-card p{font-size:13.5px;color:var(--text2)}
+.lead-card ul{font-size:13.5px;color:var(--muted)}
+
+/* Resume and contact */
+.file-card{display:flex;gap:18px;align-items:flex-start}
+.file-ico{width:72px;height:88px;flex:none;border-radius:8px;border:1px solid var(--gold-line-strong);display:grid;place-items:center;color:var(--gold);
+  background:linear-gradient(160deg,rgba(var(--acc-rgb),.12),rgba(var(--acc-rgb),.02));font:700 13px var(--mono)}
+.file-status{display:inline-flex;align-items:center;gap:7px;font:12.5px var(--sans);padding:3px 10px;border-radius:999px;border:1px solid var(--line);margin:8px 0}
+.file-status i{width:7px;height:7px;border-radius:50%;background:var(--dim)}
+.file-status.ok i{background:var(--ok)}
+.file-status.bad i{background:var(--err)}
+.contact-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.contact-list li{margin:0}
+.c-card{display:flex;flex-direction:column;gap:8px;height:100%}
+.c-card .c-top{display:flex;align-items:center;gap:10px}
+.c-card .c-top .c-ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--gold-line);color:var(--gold)}
+.c-card .val{font:13.5px var(--sans);word-break:break-all;color:var(--text2)}
+.c-card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+
+/* Modal window (project details, console) */
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(var(--shade-rgb),.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal[hidden]{display:none}
+.modal .win{width:min(760px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;animation:appIn .25s var(--ease);background:rgba(var(--surf1-rgb),.98)}
+.modal .win-body{overflow-y:auto}
+.modal .close{margin-left:auto}
+.modal .win-bar .loc + .close{margin-left:10px}
+
+.toast{position:fixed;right:20px;bottom:20px;z-index:60;padding:10px 14px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(var(--surf1-rgb),.97);font:12.5px var(--sans);color:var(--text);box-shadow:var(--glow);transition:opacity .25s, transform .25s}
+.toast[hidden]{display:block;opacity:0;transform:translateY(8px);pointer-events:none}
+
+.scrim{display:none}
+noscript .panel{margin:40px auto;max-width:640px}
+
+/* =========================================================================================
+   5b. Personal brand and 3D touches (no libraries)
+   ========================================================================================= */
+/* The logo is an alpha mask (--logo, at the end of this style block); the gradient shows through it. */
+.logo-mark{display:block;width:44px;height:44px;flex:none;background:linear-gradient(135deg,var(--gold) 15%,var(--emerald) 85%);
+  -webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+.brand-top{display:none;text-decoration:none;border-radius:50%}
+.brand-top .logo-mark{width:32px;height:32px}
+.avatar.medal{width:78px;height:78px;transform-style:preserve-3d;transition:transform .25s var(--ease)}
+.avatar.medal .logo-mark{width:60px;height:60px;position:relative}
+
+/* Skill orbit: a canvas globe of every technology; drag to turn it, select one to open it */
+.orbit{position:relative;height:250px;margin:0 0 12px;border-radius:12px;border:1px solid var(--line);overflow:hidden;cursor:grab;touch-action:pan-y;
+  background:radial-gradient(closest-side at 50% 50%,rgba(var(--acc-rgb),.10),transparent 80%),var(--inset)}
+.orbit.drag{cursor:grabbing}
+.orbit.hot{cursor:pointer}
+.orbit canvas{display:block;width:100%;height:100%}
+.orbit .hint{position:absolute;left:12px;bottom:8px;margin:0;font:11.5px var(--sans);color:var(--dim);pointer-events:none}
+
+/* Pointer light, grid highlight and cursor ring: mouse only (added by script) */
+.fx-spot,.fx-grid{position:fixed;inset:0;pointer-events:none;z-index:0}
+.fx-spot{background:radial-gradient(560px circle at var(--mx,50%) var(--my,30%),rgba(var(--acc-rgb),.10),transparent 65%)}
+.fx-grid{background-image:linear-gradient(rgba(var(--acc-rgb),.13) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--acc-rgb),.13) 1px,transparent 1px);background-size:32px 32px;
+  -webkit-mask-image:radial-gradient(240px circle at var(--mx,50%) var(--my,30%),#000,transparent 70%);mask-image:radial-gradient(240px circle at var(--mx,50%) var(--my,30%),#000,transparent 70%)}
+.fx-cursor{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1.5px solid rgba(var(--acc-rgb),.6);pointer-events:none;z-index:80;
+  opacity:0;transition:opacity .25s,width .2s,height .2s,margin .2s,border-color .2s,background .2s;will-change:transform}
+.fx-cursor.on{opacity:1}
+.fx-cursor.hot{width:46px;height:46px;margin:-23px 0 0 -23px;border-color:rgba(var(--warm-rgb),.8);background:rgba(var(--warm-rgb),.06)}
+.fx-cursor.down{width:22px;height:22px;margin:-11px 0 0 -11px}
+/* 3D tilt with a soft glare that follows the pointer */
+.fx .tilt{position:relative;transition:transform .18s var(--ease),border-color .2s,background .2s,box-shadow .2s}
+.fx .tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:radial-gradient(260px circle at var(--gx,50%) var(--gy,50%),rgba(var(--tint-rgb),.10),transparent 60%)}
+.fx .tilt.tilting::after{opacity:1}
+
+/* Very large screens: keep line lengths and panels readable */
+.main > .app{max-width:1760px;margin-inline:auto}
+
+/* =========================================================================================
+   6. Responsive
+   ========================================================================================= */
+@media (max-width:1380px){
+  .launcher{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .launch b{font-size:11px}
+}
+@media (max-width:1280px){
+  .dash{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .dash .col.c3{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+  .caps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1100px){
+  :root{--side:76px}
+  .nav .lbl,.nav .file,.brand .txt,.side-foot{display:none}
+  .nav a{justify-content:center;padding:12px 0}
+  .brand{justify-content:center;padding:4px 0 14px}
+  .nav a[aria-current="page"]::before{left:-12px}
+  .launcher{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .dash{grid-template-columns:minmax(0,1fr)}
+  .dash .col.c3{grid-template-columns:minmax(0,1fr)}
+  .grid2,.grid3{grid-template-columns:minmax(0,1fr)}
+  .skills-x{grid-template-columns:minmax(0,1fr)}
+  .tabs{flex-direction:row;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+  .tab{flex:none}
+  .role-meta{grid-template-columns:minmax(0,1fr)}
+  .status{display:none}
+}
+/* Phones: sidebar becomes a drawer opened by the menu button */
+@media (max-width:720px){
+  /* the document itself scrolls (not body), so scrollIntoView and iOS Safari behave */
+  html,body{height:auto;overflow:visible}
+  .os{display:block;height:auto;min-height:100dvh}
+  .top{position:sticky;top:0;z-index:30;height:58px;padding:0 10px;gap:8px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .menu-btn{display:inline-flex}
+  .brand-top{display:inline-flex}
+  .orbit{height:220px}
+  .crumb .path{display:none}
+  .crumb h1{font-size:15px}
+  .top-actions .btn .txt{display:none}
+  .top-actions .btn:not(.icon){padding:0;width:36px}
+  .side{
+    position:fixed;z-index:40;top:0;bottom:0;left:0;width:min(280px,84vw);transform:translateX(-102%);
+    transition:transform .28s var(--ease);box-shadow:0 0 40px rgba(var(--shade-rgb),.6);visibility:hidden;
+  }
+  .os.nav-open .side{transform:none;visibility:visible}
+  .os.nav-open .scrim{display:block;position:fixed;inset:0;z-index:35;background:rgba(var(--shade-rgb),.55)}
+  .nav .lbl,.nav .file,.brand .txt,.side-foot{display:block}
+  .nav .lbl{display:inline}
+  .nav a{justify-content:flex-start;padding:11px 12px}
+  .brand{justify-content:flex-start;padding:4px 8px 16px}
+  .main{overflow:visible;padding:14px 12px 28px}
+  .launcher{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .launch{padding:10px 4px}
+  .launch .ico{width:36px;height:36px}
+  .launch b{font-size:10.5px}
+  .arsenal,.caps{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .win-body{padding:16px}
+  .win-body > h2{font-size:20px}
+  .file-card{flex-direction:column}
+  .term-out{height:170px}
+  .term-in .full{display:none}
+  .term-in input{font-size:16px}   /* below 16px, iOS Safari zooms the page when the input gets focus */
+  .modal{padding:10px;align-items:end}
+  .modal .win{max-height:calc(100dvh - 20px)}
+}
+@media (max-width:380px){
+  .launcher{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .brand-top{display:none}
+}
+
+/* Reduced motion: no transitions or entrance animations */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .fx-spot,.fx-grid,.fx-cursor{display:none}
+}
+
+/* Print: every app on paper, no chrome */
+
+/* Meadow scenery: sky at the top, a low sun, and two soft green hills along the bottom */
+[data-theme="meadow"] body{
+  background:
+    radial-gradient(1300px 420px at 18% 112%, rgba(108,170,72,.30), transparent 62%),
+    radial-gradient(1100px 380px at 86% 116%, rgba(84,150,64,.26), transparent 62%),
+    radial-gradient(520px 320px at 88% -8%, rgba(242,183,5,.22), transparent 62%),
+    linear-gradient(180deg, var(--bg2), var(--bg));
+}
+[data-theme="meadow"] body::before{opacity:.6}
+[data-theme="meadow"] .ph{border-bottom-color:rgba(29,43,54,.6)}
+/* A cheerful set of four colours for icons and panel ticks (blue, brick, green, gold) */
+[data-theme="meadow"] .launch:nth-child(4n+2) .ico,[data-theme="meadow"] .tile:nth-child(4n+2) .t-ico{color:#c2410c;border-color:rgba(194,65,12,.4);background:rgba(194,65,12,.07)}
+[data-theme="meadow"] .launch:nth-child(4n+3) .ico,[data-theme="meadow"] .tile:nth-child(4n+3) .t-ico{color:#2e7d32;border-color:rgba(46,125,50,.4);background:rgba(46,125,50,.07)}
+[data-theme="meadow"] .launch:nth-child(4n) .ico,[data-theme="meadow"] .tile:nth-child(4n) .t-ico{color:#a16207;border-color:rgba(161,98,7,.4);background:rgba(242,183,5,.12)}
+[data-theme="meadow"] .launch:nth-child(4n+1) .ico,[data-theme="meadow"] .tile:nth-child(4n+1) .t-ico{background:rgba(31,111,178,.07)}
+[data-theme="meadow"] .col.c2 .panel::before{background:#2e7d32}
+[data-theme="meadow"] .col.c3 .panel::before{background:#e0a100}
+[data-theme="meadow"] .cap:nth-child(3n+2) .c-ico{color:#2e7d32}
+[data-theme="meadow"] .cap:nth-child(3n) .c-ico{color:#1f6fb2}
+[data-theme="meadow"] .win-bar .dots i:nth-child(3){background:#3f9142}
+[data-theme="meadow"] .os::before{background:linear-gradient(90deg,transparent,#3f9142,transparent)}
+
+/* =========================================================================================
+   5c. Resume: a one-page web résumé built from the data (always on white paper, in both themes)
+   ========================================================================================= */
+.cv-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 18px}
+.cv-only{display:none!important}
+.cv{background:#fffefb;color:#1d2530;max-width:880px;margin:0 auto;padding:44px 52px;border-radius:8px;box-shadow:0 12px 40px rgba(var(--shade-rgb),.28);font:14.5px/1.55 var(--sans)}
+.cv a{color:#1a5f99}
+.cv .cv-head{border-bottom:2px solid #1f6fb2;padding-bottom:14px;margin-bottom:6px}
+.cv h1{font-size:28px;font-weight:700;letter-spacing:.01em;color:#12202b}
+.cv .cv-role{font-size:16px;font-weight:600;color:#1f6fb2;margin-top:2px}
+.cv .cv-contact{font-size:13px;color:#4a5866;margin-top:6px}
+.cv h2{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1f6fb2;border-bottom:1px solid #d9e2ea;padding-bottom:4px;margin:22px 0 10px}
+.cv p{margin:0 0 .5em}
+.cv ul{padding-left:1.2em}
+.cv li{margin:.18em 0}
+.cv .job{margin:0 0 14px}
+.cv .job-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cv .job-h b{font-size:15px;color:#12202b}
+.cv .job-h .when{font-size:13px;color:#4a5866;white-space:nowrap}
+.cv .org{font-size:13.5px;color:#3a4856;font-style:italic}
+.cv .tech{font-size:12.5px;color:#4a5866;margin-top:4px}
+.cv .skills-dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:13.5px}
+.cv .skills-dl dt{font-weight:650;color:#12202b}
+.cv .skills-dl dd{margin:0;color:#2d3a46}
+.cv .ph{border-bottom-color:#8a96a3;color:#5a6672}
+@media (max-width:720px){
+  .cv{padding:24px 18px;font-size:14px}
+  .cv h1{font-size:23px}
+  .cv .skills-dl{grid-template-columns:minmax(0,1fr)}
+  .cv .skills-dl dd{margin-bottom:6px}
+}
+/* Full-page view (#cv): only the résumé, no portfolio chrome */
+body.cv-mode{overflow:auto}
+html:has(body.cv-mode){height:auto}
+body.cv-mode .side,body.cv-mode .top,body.cv-mode .scrim,body.cv-mode .fx-cursor{display:none!important}
+body.cv-mode .os{display:block!important;height:auto!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;overflow:visible!important}
+body.cv-mode .os::before,body.cv-mode .os::after{display:none}
+body.cv-mode .main{overflow:visible;padding:18px 14px 40px}
+body.cv-mode #app-resume .win{border:0;box-shadow:none;background:none}
+body.cv-mode #app-resume .win-bar,body.cv-mode #app-resume .win-body > h2,body.cv-mode #app-resume .win-body > .sub{display:none}
+body.cv-mode #app-resume .win-body{padding:0}
+body.cv-mode .cv-tools{justify-content:center}
+body.cv-mode .cv-only{display:inline-flex!important}
+body.cv-mode .not-cv{display:none!important}
+@media print{
+  /* Printing always gives the résumé (Ctrl+P anywhere, or the Print / Save as PDF button) */
+  @page{margin:14mm}
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important;color:#111}
+  body::before,.side,.top,.scrim,.toast,.modal,.skip,.fx-spot,.fx-grid,.fx-cursor{display:none!important}
+  .os{display:block!important;height:auto!important;margin:0!important;border:0!important;box-shadow:none!important;background:none!important;overflow:visible!important}
+  .os::before,.os::after{display:none!important}
+  .main{overflow:visible!important;padding:0!important}
+  .app,.app[hidden]{display:none!important}
+  #app-resume,#app-resume[hidden]{display:block!important;animation:none!important}
+  #app-resume .win{border:0!important;box-shadow:none!important;background:none!important}
+  #app-resume .win-bar,#app-resume .win-body > :not(.cv){display:none!important}
+  #app-resume .win-body{padding:0!important}
+  .cv{box-shadow:none!important;padding:0!important;max-width:none!important;border-radius:0!important;font-size:12.5px}
+  .cv h2{break-after:avoid}
+  .cv .job{break-inside:avoid}
+  .cv a{color:#111;text-decoration:none}
+}
+/* Logo: the STN mark (assets/stn-logo.png) as a 384px alpha mask, so CSS can colour it. */
+:root{--logo:url(data:image/webp;base64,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)}
+</style>
+</head>
+<script>
+/* =========================================================================================
+   PORTFOLIO DATA: the only place to edit content.
+   Source: the owner's CAREER_PORTFOLIO.md / CAREER_MASTER.md / PROJECT_INVENTORY.md (2026-12-19),
+   with client names, internal system names and unresolved counts removed (see MEMORY.md).
+   - Text in [square brackets] is a placeholder. It shows with a dashed underline on the page.
+   - Leave a URL "" (empty) when you have none: its button shows as disabled, never as a fake link.
+   - Dates: "YYYY" or "YYYY-MM". An empty experience "end" means the role is current (Present).
+     "internship: true" keeps a role out of the years-of-experience count.
+   - Do not add numbers you cannot verify.
+   - Icons available: code, layout, server, database, cloud, pipeline, tools, cpu, puzzle, link,
+     gear, bolt, wrench, users, review, compass, flag, shield, chat, briefcase, layers.
+   ========================================================================================= */
+window.PORTFOLIO = {
+  person: {
+    name: "Sathiyan Rameswaran",
+    title: "Senior Application Developer",
+    location: "Toronto, Ontario, Canada",
+    logo: true,                       // true: show the STN logo (embedded in the CSS as --logo); false: initials
+    availability: "",                 // OPEN: e.g. "Open to senior engineering roles". Empty = hidden.
+    email: "",                        // OPEN: confirm which address is public
+    phone: "",                        // deliberately not shown on a public page
+    resumeUrl: "",                    // OPEN: e.g. "resume.pdf" next to index.html
+    linkedin: "https://www.linkedin.com/in/sathiyanrameshwaran",
+    github: "",                       // OPEN: add a URL or leave empty to hide the link
+    website: ""
+  },
+
+  profile: {
+    intro: "Senior Application Developer with 7+ years building cloud-native HPC platforms and institutional financial data pipelines. I combine backend engineering, cloud infrastructure and data engineering to deliver reliable, scalable systems at enterprise scale.",
+    focusAreas: [
+      "Platform Engineering & HPC Infrastructure",
+      "Data Engineering (Delta Lake, Spark, Airflow)",
+      "Cloud-Native Backend (AWS, Node.js, Python)",
+      "Full-Stack Application Delivery",
+      "Production Reliability & Technical Leadership"
+    ]
+  },
+
+  about: {
+    introduction: "I'm a Senior Application Developer based in Toronto with over seven years of experience across HPC platform engineering, financial data infrastructure and full-stack product development. I currently work across two platform teams: one ingests and routes raw financial files from global investment banks and data vendors into Parquet, and the other serves institutional clients with Delta Lake datasets through Databricks. My work spans backend services, AWS serverless platforms, distributed cluster orchestration (Slurm, Kubernetes) and data pipelines.",
+    philosophy: "I favour systematic root-cause diagnosis over quick fixes, automate anything that runs more than twice, and treat documentation as a first-class deliverable. Production reliability comes from correct system design (explicit service dependencies, structured health monitoring and evidence-based quality gates) rather than from reactive monitoring alone. Knowledge transfer matters as much as shipping features, because durable platforms need teams that understand them.",
+    background: "I grew from full-stack feature delivery into technical leadership: owning multi-client release processes, authoring deployment procedures, mentoring developers and interns, and coordinating cross-functional delivery across enterprise client environments. Before that I worked on a financial risk management platform, on six aviation Passenger Service System products, and as an engineering intern on a railroad supply chain system. I hold a B.Sc. Engineering (Hons) in Computer Science and Engineering from the University of Moratuwa.",
+    objectives: [
+      "Senior Software Engineer, Tech Lead or Platform Engineer roles in fintech, cloud infrastructure or enterprise data engineering",
+      "Work where architectural ownership, cross-functional delivery and data infrastructure are central"
+    ]
+  },
+
+  education: [
+    { degree: "B.Sc. Engineering (Hons), Computer Science and Engineering", school: "University of Moratuwa", period: "Graduated Sep 2021",
+      details: "Degree verified by World Education Services (WES), Oct 2024" },
+    { degree: "G.C.E. Advanced Level, Science and Mathematics", school: "J/Hartley College", period: "2014",
+      details: "Mathematics (A), Physics (A), Chemistry (B)" },
+    { degree: "G.C.E. Ordinary Level", school: "", period: "2011", details: "8 distinctions" }
+  ],
+  certifications: [
+    { name: "WES-Verified International Engineering Degree", issuer: "World Education Services", year: "2024" },
+    { name: "Certified Secure Web Application Engineer", issuer: "Udemy", year: "2020" },
+    { name: "Ranked 40th, MoraXtreme 2.0 coding competition", issuer: "University of Moratuwa", year: "2017" },
+    { name: "Ranked 914th, DengAI data mining competition", issuer: "DrivenData", year: "" },
+    { name: "Member, Institution of Engineers Sri Lanka", issuer: "IESL", year: "" }
+  ],
+  languages: ["English (professional working proficiency)", "Tamil (native)"],
+
+  // Newest first. "end": "" means current role.
+  experience: [
+    {
+      company: "Enterprise Platform Company (Financial Data & HPC Infrastructure)",
+      title: "Senior Application Developer",
+      start: "2024-09",
+      end: "",
+      location: "Toronto, ON (Remote)",
+      summary: "Technical leadership across an institutional financial data pipeline and an enterprise HPC provisioning platform, managing production releases and delivery for multiple enterprise client environments.",
+      responsibilities: [
+        "Built and operate an end-to-end data quality pipeline: Databricks Spark jobs produce per-dataset reports, results persist in PostgreSQL, and Slack alerts fire on variance failures or missing files.",
+        "Author Method of Procedure documents for production releases across enterprise client environments, making deployments repeatable and zero-downtime.",
+        "Run Delta Log generation and forced regeneration for 100+ institutional datasets; manage Parquet validation and Databricks table integrity across UAT, staging and production.",
+        "Lead knowledge-transfer sessions so teammates can run the data mapping and data sharing workflows end to end; mentor junior developers and interns through production merge requests.",
+        "Resolve production incidents across distributed data and HPC infrastructure: systemd dependency misconfigurations, Gunicorn memory overloads and data corruption from backfills."
+      ],
+      technologies: ["Databricks", "Apache Spark", "Apache Airflow", "Delta Lake", "PostgreSQL", "Python", "Node.js", "React", "AWS", "Slurm", "Kubernetes", "Prometheus", "Grafana", "Traefik", "PowerShell", "GitLab CI/CD", "Docker"],
+      achievements: [
+        "Data quality pipeline monitors 100+ institutional financial datasets with automated Slack alerting",
+        "4,000-job UAT stress test completed: 40 nodes terminated in 9 minutes (HPC staging)",
+        "Authored 12+ deployment MOPs across the platform's major releases"
+      ]
+    },
+    {
+      company: "Enterprise Platform Company (HPC Infrastructure)",
+      title: "Full-Stack Developer",
+      start: "2023-06",
+      end: "2024-08",
+      location: "Toronto, ON (Remote)",
+      summary: "Delivered a VMware vCenter cloud provider integration from scratch, built per-instance billing, and worked on cluster reliability and the registration portal.",
+      responsibilities: [
+        "Architected and delivered a VMware vSphere cloud provider integration for an HPC platform: tested 20+ vSphere REST endpoints, designed 3 MongoDB schemas and built the full VM provisioning lifecycle.",
+        "Built per-instance billing using disk and spot pricing; co-designed the event collection that tracks start, stop and type-change events.",
+        "Diagnosed multi-system production issues: nodes stuck in RUNNING under 4,000-job workloads, Node-Balancer memory overloads and vCenter API stability.",
+        "Delivered and maintained the serverless registration portal across multiple client environments: user lifecycle, Active Directory expiration, HTML email templates and WAF.",
+        "Added 13+ unit tests for the VMware spawner; integrated Prometheus and Grafana for dynamic worker node tracking."
+      ],
+      technologies: ["Node.js", "Python Flask", "React", "MongoDB", "VMware vSphere REST API", "Prometheus", "Grafana", "Slurm", "AWS", "Active Directory", "MySQL", "Selenium", "Docker", "Packer", "RPM packaging", "GitLab CI/CD"],
+      achievements: [
+        "Delivered a complete VMware cloud provider integration from scratch (20+ vSphere APIs)",
+        "13+ unit test cases for the VMware spawner class",
+        "Registration portal provisioned across 6+ enterprise client environments"
+      ]
+    },
+    {
+      company: "ZeroBeta Inc",
+      title: "Senior Software Engineer",
+      start: "2022-03",
+      end: "2022-09",
+      location: "Remote",
+      summary: "Microservices and shared libraries for a financial risk management platform, taking a prototype codebase to production-ready quality in a 6-month engagement.",
+      responsibilities: [
+        "Reduced SonarQube-reported bugs, vulnerabilities and code smells by 90%.",
+        "Reached 85% unit test coverage with JUnit 5 and Mockito across the service layer.",
+        "Designed real-time WebSocket communication for server and client, replacing polling for market data.",
+        "Built custom AG Grid filtering in React so analysts filter large risk datasets without server round-trips."
+      ],
+      technologies: ["Java", "Spring Boot", "React", "JUnit 5", "Mockito", "WebSocket", "AG Grid", "SonarQube"],
+      achievements: ["90% reduction in SonarQube-reported defects", "85% unit test coverage (JUnit 5 / Mockito)"]
+    },
+    {
+      company: "AccelAERO (Information Systems Associates FZE)",
+      title: "Software Engineer",
+      start: "2019-12",
+      end: "2022-02",
+      location: "Sri Lanka / UAE (Remote)",
+      summary: "Developed and maintained six aviation Passenger Service System products supporting live airline operations across Sri Lanka, the UAE and India.",
+      responsibilities: [
+        "Delivered a responsive Angular Internet Booking Engine with Adyen payments: online reservations, seat selection and boarding passes.",
+        "Implemented SAML-based SSO for cross-airline loyalty point transfers between partner platforms.",
+        "Managed the API gateway for external integrations (travel agencies, GDS systems) with ongoing production support.",
+        "Conducted hiring interviews and mentored new joiners through onboarding and first-sprint delivery."
+      ],
+      technologies: ["Angular", "SAML", "Adyen", "BDD/Cucumber", "Selenium", "REST APIs"],
+      achievements: ["Internet Booking Engine with payment integration live for airline passengers"]
+    },
+    {
+      company: "ShipXpress (then under GE Transportation; now Kaleris)",
+      title: "Intern Software Engineer",
+      start: "2018-07",
+      end: "2018-12",
+      internship: true,
+      location: "Sri Lanka",
+      summary: "Contributed to Portal, a railroad freight tracking platform used to monitor trains carrying ethanol and bulk cargo across North America, working across the development and QA teams.",
+      responsibilities: ["Feature development and defect resolution for a live freight rail tracking system", "Worked within a GE Transportation engineering environment across development and QA"],
+      technologies: [],
+      achievements: []
+    }
+  ],
+
+  // Key career milestones, newest first.
+  milestones: [
+    { date: "2025", text: "Delivered an end-to-end institutional financial data quality pipeline (100+ datasets, Databricks Spark)" },
+    { date: "2024", text: "Promoted to Senior Application Developer; owned production releases across enterprise client environments" },
+    { date: "2024", text: "International engineering degree verified by WES" },
+    { date: "2023", text: "Joined an enterprise HPC platform team in Toronto; began the VMware cloud provider integration" },
+    { date: "2022", text: "Senior engineer on a financial risk platform; 90% SonarQube defect reduction" },
+    { date: "2021", text: "B.Sc. Engineering (Hons) CSE, University of Moratuwa" },
+    { date: "2020", text: "First production system: booking engine with payment integration, live for airlines" },
+    { date: "2019", text: "First full-time engineering role: aviation Passenger Service Systems" },
+    { date: "2018", text: "First engineering internship: railroad freight tracking platform" }
+  ],
+
+  skills: [
+    { category: "Programming Languages", icon: "code", items: [
+      { name: "Python", note: "Databricks Spark jobs, Flask services, Lambda functions, automation scripts" },
+      { name: "JavaScript / Node.js", note: "HPC platform spawner, cache runner, shared libraries, API layer" },
+      { name: "TypeScript", note: "HPC platform frontend" },
+      { name: "Java", note: "Spring Boot microservices for a financial risk platform" },
+      { name: "SQL", note: "PostgreSQL queries and upserts in the data quality pipeline" },
+      { name: "Bash", note: "Deployment automation, crontab scheduling, shell scripting" },
+      { name: "PowerShell", note: "Active Directory monitoring scripts with Windows Task Scheduler" },
+      { name: "Dart", note: "Cross-platform Flutter mobile app" } ] },
+    { category: "Frontend Development", icon: "layout", items: [
+      { name: "React", note: "HPC platform web UI (Redux, Hooks, Server-Sent Events); dashboard architecture" },
+      { name: "Angular", note: "Airline Internet Booking Engine and web check-in" },
+      { name: "Flutter", note: "Cross-platform mobile app (iOS and Android)" },
+      { name: "AG Grid", note: "Multi-dimension filtering of large risk datasets" } ] },
+    { category: "Backend Development", icon: "server", items: [
+      { name: "Node.js", note: "HPC platform spawner, cache runner and API" },
+      { name: "Python Flask", note: "Node-Balancer service" },
+      { name: "Spring Boot", note: "Financial risk management microservices" },
+      { name: "WebSocket", note: "Real-time market data delivery replacing polling" } ] },
+    { category: "Databases", icon: "database", items: [
+      { name: "PostgreSQL", note: "Data quality results, persisted with composite-key upserts" },
+      { name: "MySQL / RDS", note: "Registration portal user lifecycle" },
+      { name: "MongoDB (Atlas)", note: "HPC platform data, billing, VMware schemas" } ] },
+    { category: "Cloud and DevOps", icon: "cloud", items: [
+      { name: "AWS Lambda", note: "Registration portal user lifecycle functions" },
+      { name: "AWS API Gateway", note: "Portal APIs, protected by WAF" },
+      { name: "AWS Amplify", note: "Portal frontend hosting" },
+      { name: "AWS Cognito", note: "User pools and authentication" },
+      { name: "AWS S3, SES, RDS, CloudWatch", note: "Storage, email notifications, databases, monitoring" },
+      { name: "AWS WAF", note: "Protection for API Gateway, Cognito and Amplify" },
+      { name: "GitLab CI/CD", note: "Pipelines and RPM validation" },
+      { name: "Docker", note: "Service containerization" },
+      { name: "Packer", note: "Node image provisioning" },
+      { name: "RPM packaging", note: "Cluster tooling distribution" },
+      { name: "Traefik", note: "Reverse proxy and SSL termination" },
+      { name: "Active Directory", note: "User lifecycle and expiration management" } ] },
+    { category: "Data Engineering", icon: "pipeline", items: [
+      { name: "Databricks", note: "Spark job development, notebooks, table management" },
+      { name: "Apache Spark", note: "Data quality reporting jobs, Parquet validation" },
+      { name: "Delta Lake", note: "Delta Log generation and table integrity" },
+      { name: "Apache Airflow", note: "DAG creation, scheduling and backfills" },
+      { name: "Parquet", note: "Financial dataset storage and validation" } ] },
+    { category: "HPC and Orchestration", icon: "cpu", items: [
+      { name: "Slurm", note: "Cluster orchestration, health checks, slurmrestd relay revamp" },
+      { name: "Kubernetes", note: "Cluster provisioning, security context, Packer images" },
+      { name: "VMware vSphere", note: "Full cloud provider integration (20+ REST APIs)" } ] },
+    { category: "Monitoring and Observability", icon: "bolt", items: [
+      { name: "Prometheus", note: "Worker node metrics for HPC clusters" },
+      { name: "Grafana", note: "HPC monitoring dashboards" },
+      { name: "Slack webhooks", note: "Automated data quality alerts" } ] },
+    { category: "Testing and Quality", icon: "shield", items: [
+      { name: "JUnit 5", note: "85% service-layer coverage on a financial risk platform" },
+      { name: "Mockito", note: "Service-layer test isolation" },
+      { name: "Selenium / WebDriver", note: "UAT automation scripts" },
+      { name: "BDD / Cucumber", note: "Aviation system sprint regression" },
+      { name: "SonarQube", note: "Defect tracking; 90% reduction achieved" } ] }
+  ],
+
+  capabilities: [
+    { name: "Application Development", icon: "cpu", text: "Delivered a complete VMware vSphere cloud provider integration for an HPC platform: Node.js spawner, MongoDB schemas and the full VM provisioning lifecycle." },
+    { name: "Problem Solving", icon: "puzzle", text: "Traced a Gunicorn memory overload to workers running a months-old configuration and shipped a hotfix with no client-visible disruption." },
+    { name: "System Integration", icon: "link", text: "Connected vSphere REST APIs, Databricks, Airflow, Slurm, Kubernetes and AWS services into validated end-to-end platform workflows." },
+    { name: "Data Processing", icon: "pipeline", text: "Built a Databricks Spark to PostgreSQL to Slack quality pipeline that monitors 100+ institutional financial datasets." },
+    { name: "Automation", icon: "gear", text: "Automated releases (procedure-driven deployments), Active Directory monitoring (PowerShell and Task Scheduler) and data checks (Airflow DAGs and crontab)." },
+    { name: "Technical Troubleshooting", icon: "wrench", text: "Found a sweeper timing risk that could ingest historical files, and fixed a service startup-order bug with explicit systemd dependencies." }
+  ],
+
+  // Non-confidential descriptions only. Client names and internal system names are removed.
+  projects: [
+    {
+      name: "Institutional Financial Data Quality Pipeline",
+      tagline: "Automated quality monitoring for 100+ institutional financial datasets.",
+      problem: "A financial data platform serving institutional clients had no automated way to detect data quality issues. Missing files, count mismatches and schema inconsistencies surfaced reactively, through client reports.",
+      solution: "Daily Databricks Spark jobs compare each dataset with configurable benchmark baselines. Results persist in PostgreSQL under a dataset-and-date composite key, and variance failures or missing files trigger Slack alerts. A week-over-week comparison replaced static baselines with dynamic thresholds.",
+      contribution: "Sole designer and implementer: Spark job scheduling, the baseline table schema, PostgreSQL upserts, Slack integration and crontab scheduling. I also designed a serverless client-facing dashboard architecture (Lambda, Athena, React).",
+      technologies: ["Databricks", "Apache Spark", "Delta Lake", "PostgreSQL", "Python", "Slack API", "crontab"],
+      outcome: "Continuous automated monitoring of 100+ datasets from major investment banks and data vendors, with proactive alerts replacing reactive client escalations.",
+      repoUrl: "",
+      demoUrl: ""
+    },
+    {
+      name: "HPC Platform: VMware Provider Integration",
+      tagline: "A complete VMware vCenter cloud provider for a multi-cloud HPC provisioning platform, built from scratch.",
+      problem: "The HPC platform supported AWS and GCP compute only. An enterprise client needed on-premises VMware vCenter, which meant a full new provider with no existing pattern to follow.",
+      solution: "A vSphere REST API proof of concept, three new MongoDB schemas and the complete VM lifecycle: content-library template provisioning, DNS and hostname customization specs, tag and category management for user attribution, and health-checked worker nodes.",
+      contribution: "Sole owner of the integration: API session management, schema design, Node.js spawner changes, billing calculation, 13+ unit tests and a documented Postman collection.",
+      technologies: ["Node.js", "VMware vSphere REST API", "MongoDB", "Prometheus", "Grafana", "Docker", "GitLab CI/CD"],
+      outcome: "VMware compute added to the platform with 20+ vSphere endpoints integrated and documented; a 55-minute spawn-time issue was diagnosed and escalated to VMware support with full evidence.",
+      repoUrl: "",
+      demoUrl: ""
+    },
+    {
+      name: "Serverless Enterprise Registration Portal",
+      tagline: "A serverless AWS onboarding platform provisioned across 6+ enterprise research client environments.",
+      problem: "Onboarding research users to an HPC platform needed a secure, automated registration flow with Active Directory lifecycle management, email notifications and WAF protection, deployed independently for each client.",
+      solution: "A serverless AWS stack (Lambda, API Gateway, Amplify, Cognito, SES, RDS, WAF) with Active Directory integration, HTML email templates, and PowerShell monitoring scripts run by Windows Task Scheduler.",
+      contribution: "End-to-end provisioning of client environments: repository migration, Amplify deployment, Lambda in a VPC, RDS, custom domains and WAF; Lambda migrations between AWS accounts; Python runtime upgrades from 3.9 to 3.13 across 3 environments.",
+      technologies: ["AWS Lambda", "API Gateway", "Amplify", "Cognito", "SES", "RDS (MySQL)", "AWS WAF", "Active Directory", "PowerShell"],
+      outcome: "Secure, automated user onboarding across 6+ independent client environments, with Active Directory expiration management and automated admin alerts.",
+      repoUrl: "",
+      demoUrl: ""
+    },
+    {
+      name: "Financial Risk Platform: Quality Transformation",
+      tagline: "A prototype-grade financial risk codebase made production-ready in 6 months.",
+      problem: "A risk management platform for quantitative analysts had accumulated technical debt (hundreds of SonarQube findings) and lacked the test coverage needed for a first client release. Market data arrived by polling.",
+      solution: "Systematic SonarQube remediation across the Spring Boot services, a JUnit 5 and Mockito test suite, real-time WebSocket market data, and custom AG Grid filtering in React.",
+      contribution: "Owned the quality transformation; designed and built the WebSocket layer and the AG Grid filtering component.",
+      technologies: ["Java", "Spring Boot", "React", "JUnit 5", "Mockito", "WebSocket", "AG Grid", "SonarQube"],
+      outcome: "90% fewer SonarQube-reported defects and 85% unit test coverage; the platform reached a production-grade release candidate within the engagement.",
+      repoUrl: "",
+      demoUrl: ""
+    }
+  ],
+
+  leadership: [
+    { area: "Team Coordination", icon: "users",
+      summary: "Coordinate dataset onboarding across a team of engineers and keep deployments moving across multiple enterprise client environments.",
+      examples: ["Review 10+ data mapping merge requests per sprint and document recurring patterns for the team", "Sprint planning, UAT sign-off and post-deployment smoke tests for each release"] },
+    { area: "Code Reviews", icon: "review",
+      summary: "Continuous reviews across the HPC platform, cluster API, billing and registration portal codebases.",
+      examples: ["Flagged unnecessary complexity and duplicate endpoints in peer designs before merge", "Resolved merge conflicts in team merge requests during high-workload periods"] },
+    { area: "Technical Guidance", icon: "compass",
+      summary: "Knowledge transfer and mentoring, so teammates can run critical workflows on their own.",
+      examples: ["Led sessions covering the full flow from raw file ingestion to Databricks and data quality checks", "Guided interns through their first production merge requests; helped intern cohorts set up and onboard", "At AccelAERO: conducted hiring interviews and mentored new joiners"] },
+    { area: "Delivery Coordination", icon: "flag",
+      summary: "Repeatable, zero-downtime releases through written procedures and clear sign-off gates.",
+      examples: ["Authored 12+ deployment Method of Procedure documents", "Co-developed a data quality checklist that became the formal sign-off gate before client-facing dataset launches"] },
+    { area: "Problem Resolution", icon: "shield",
+      summary: "Coordinate production incident recovery across data and HPC infrastructure.",
+      examples: ["Recovered from a shared file system overload by pausing all Airflow DAGs and terminating idle nodes, with no data loss", "Coordinated Delta Log regeneration and schema changes with the data team"] },
+    { area: "Cross-team Collaboration", icon: "chat",
+      summary: "Work with data, operations and client UAT teams to ship and validate releases.",
+      examples: ["Joined client UAT coordination calls for each platform release", "Documented data mapping design decisions (sweep alerts, history vs. pattern mappers, duplicate files) for team-wide use"] }
+  ],
+
+  contact: {
+    headline: "Let's talk engineering.",
+    note: "Open to Senior Software Engineer, Tech Lead and Platform Engineer roles in fintech, cloud infrastructure or enterprise data engineering. Best reached via LinkedIn."
+  }
+};
+</script>
+<body>
+<!-- Icon sprite: every icon is a 24x24 stroke symbol used with <svg class="i"><use href="#i-name"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><rect x="10" y="10" width="4" height="4"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5" opacity=".5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.6-5.5 6.5-5.5s5.5 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1.4-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10.5V17M8 7.2v.01M12 17v-3.8a2.2 2.2 0 0 1 4.4 0V17M12 10.5V17"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 18z"/></symbol>
+  <symbol id="i-pipeline" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6.2 7.8l4.7 8.4M17.8 7.8l-4.7 8.4"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></symbol>
+  <symbol id="i-review" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/><path d="M9 10l2 2 4-4"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><rect x="7" y="14" width="10" height="7"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<noscript>
+  <div class="panel"><div class="ph-head"><h2>JavaScript is off</h2></div>
+  <p>This portfolio builds its screens with JavaScript. Please enable it, or open this page in a regular browser
+  (file previews in chat and mail apps do not run JavaScript).</p></div>
+</noscript>
+
+<div class="os" id="os">
+  <!-- ===================== Sidebar ===================== -->
+  <nav class="side" id="side" aria-label="Main">
+    <a class="brand" href="#dashboard" aria-label="Sathiyan Rameswaran: home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ab4f8"/><stop offset="1" stop-color="#f2b880"/></linearGradient></defs>
+        <path d="M20 2l16 9v18l-16 9-16-9V11z" fill="rgba(170,190,215,.06)" stroke="url(#lg)" stroke-width="1.6"/>
+        <path d="M20 8l10.5 6v12L20 32 9.5 26V14z" fill="none" stroke="rgba(170,190,215,.35)" stroke-width="1"/>
+        <path d="M16 14h9M16 20h7M16 26h9M16 14v12" fill="none" stroke="#e6eaf0" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span class="txt"><b id="brand-name">Sathiyan Rameswaran</b><small id="brand-sub">Portfolio</small></span>
+    </a>
+    <ul class="nav" id="nav"></ul>
+    <div class="side-foot">
+      <div>Console: <kbd>Ctrl</kbd>+<kbd>K</kbd></div>
+      <div>Apps: <kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>8</kbd></div>
+      <div style="margin-top:6px">Static page · no tracking</div>
+    </div>
+  </nav>
+  <div class="scrim" id="scrim"></div>
+
+  <!-- ===================== Top bar ===================== -->
+  <header class="top">
+    <button class="btn icon menu-btn" id="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="side">
+      <svg class="i"><use href="#i-menu"/></svg>
+    </button>
+    <a class="brand-top" href="#dashboard" aria-label="Home"><span class="logo-mark" aria-hidden="true"></span></a>
+    <div class="crumb">
+      <h1 id="sec-title">Dashboard</h1>
+      <span class="path" id="sec-path">~/dashboard</span>
+    </div>
+    <div class="spacer"></div>
+    <div class="top-actions">
+      <button class="btn icon" id="theme-btn" type="button" aria-label="Switch theme"><svg class="i"><use href="#i-sun"/></svg></button>
+      <button class="btn icon" id="term-btn" type="button" aria-label="Open command console (Ctrl+K)" title="Command console (Ctrl+K)"><svg class="i"><use href="#i-terminal"/></svg></button>
+      <a class="btn gold" id="top-resume" href="#resume"><svg class="i"><use href="#i-file"/></svg><span class="txt">Resume</span></a>
+      <a class="btn" id="top-contact" href="#contact"><svg class="i"><use href="#i-mail"/></svg><span class="txt">Contact</span></a>
+      <span class="status" id="status" title="This is a static portfolio page. It shows no live data and does no tracking."><i></i><span id="status-txt">READY · static</span></span>
+    </div>
+  </header>
+
+  <!-- ===================== Apps (filled by the application script below) ===================== -->
+  <main class="main" id="main" tabindex="-1">
+    <section class="app" id="app-dashboard" data-app="dashboard" aria-labelledby="h-dashboard"></section>
+    <section class="app" id="app-about" data-app="about" aria-labelledby="h-about" hidden></section>
+    <section class="app" id="app-career" data-app="career" aria-labelledby="h-career" hidden></section>
+    <section class="app" id="app-skills" data-app="skills" aria-labelledby="h-skills" hidden></section>
+    <section class="app" id="app-projects" data-app="projects" aria-labelledby="h-projects" hidden></section>
+    <section class="app" id="app-leadership" data-app="leadership" aria-labelledby="h-leadership" hidden></section>
+    <section class="app" id="app-resume" data-app="resume" aria-labelledby="h-resume" hidden></section>
+    <section class="app" id="app-contact" data-app="contact" aria-labelledby="h-contact" hidden></section>
+  </main>
+</div>
+
+<!-- Modal window: project details and the console -->
+<div class="modal" id="modal" hidden>
+  <div class="win" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+    <div class="win-bar">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="name" id="modal-name">window</span>
+      <span class="loc" id="modal-loc"></span>
+      <button class="btn icon close" id="modal-close" type="button" aria-label="Close window"><svg class="i"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="win-body" id="modal-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+/* =========================================================================================
+   Engineer OS application: renders every app from window.PORTFOLIO (the PORTFOLIO DATA script above),
+   then wires navigation, accordions, the skills explorer, project windows, SVG charts and the
+   command console. Test hook: window.__os.
+   ========================================================================================= */
+(function () {
+  'use strict';
+
+  /* ---------- 1. Helpers ---------- */
+  const D = window.PORTFOLIO || {};
+  const P = D.person || {};
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const arr = v => (Array.isArray(v) ? v : []);
+  const str = v => (v == null ? '' : String(v));
+  const esc = s => str(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const PH = /\[[^\]]+\]/;
+  const isPh = s => PH.test(str(s));
+  /** true when any string inside v (deep) is a placeholder */
+  const anyPh = v => typeof v === 'string' ? isPh(v) : Array.isArray(v) ? v.some(anyPh) : (v && typeof v === 'object') ? Object.values(v).some(anyPh) : false;
+  /** a real value: non-empty and not a placeholder */
+  const has = s => typeof s === 'string' && s.trim() !== '' && !isPh(s);
+  /** escaped text with [placeholders] marked */
+  const t = s => esc(s).replace(/\[[^\]]+\]/g, m => `<span class="ph" title="Placeholder: replace it in the PORTFOLIO data">${m}</span>`);
+  const icon = (n, cls = 'i') => `<svg class="${cls}" aria-hidden="true" focusable="false"><use href="#i-${esc(n)}"/></svg>`;
+  const ul = items => arr(items).length ? `<ul>${arr(items).map(x => `<li>${t(x)}</li>`).join('')}</ul>` : '';
+  const chips = (items, cls = '') => `<ul class="chips">${arr(items).map(x => `<li class="chip ${cls}">${t(x)}</li>`).join('')}</ul>`;
+  /** chips made of spans, for use inside buttons (no lists allowed there) */
+  const chipSpans = items => `<span class="chips">${arr(items).map(x => `<span class="chip">${t(x)}</span>`).join('')}</span>`;
+  /** only http(s), mailto, tel or relative URLs; anything else is dropped */
+  const safeUrl = u => { u = str(u).trim(); if (!has(u)) return ''; if (/^(https?:|mailto:|tel:)/i.test(u)) return u; return /^[a-z][a-z0-9+.-]*:/i.test(u) ? '' : u; };
+  const plain = s => str(s).replace(/\s+/g, ' ').trim();
+  const clip = (s, n) => { s = plain(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+
+  const APPS = [
+    { id: 'dashboard', label: 'Dashboard', file: 'system', icon: 'home', title: 'Dashboard' },
+    { id: 'about', label: 'About Me', file: 'About.exe', icon: 'user', title: 'About Me' },
+    { id: 'career', label: 'Career', file: 'Career.exe', icon: 'briefcase', title: 'Career' },
+    { id: 'skills', label: 'Technical Skills', file: 'Skills.exe', icon: 'cpu', title: 'Technical Skills' },
+    { id: 'projects', label: 'Projects', file: 'Projects.exe', icon: 'layers', title: 'Projects' },
+    { id: 'leadership', label: 'Leadership', file: 'Leadership.exe', icon: 'users', title: 'Leadership' },
+    { id: 'resume', label: 'Resume', file: 'Resume.pdf', icon: 'file', title: 'Resume' },
+    { id: 'contact', label: 'Contact', file: 'Contact.exe', icon: 'mail', title: 'Contact' }
+  ];
+  const appById = id => APPS.find(a => a.id === id);
+
+  const EXP = arr(D.experience), SKILLS = arr(D.skills), PROJ = arr(D.projects), LEAD = arr(D.leadership);
+  const COLORS = ['#8ab4f8', '#f2b880', '#7fd3c4', '#c3a6f0', '#f09fa6', '#a8d47a', '#e8cf7a', '#86b8d8', '#d8a0c8', '#9aa8bc'];
+
+  /* ---------- 2. Dates (only real dates count) ---------- */
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const NOW = (() => { const d = new Date(); return d.getFullYear() + d.getMonth() / 12; })();
+  function parseYM(s) {
+    if (!has(s)) return null;
+    const m = /^(\d{4})(?:-(\d{1,2}))?$/.exec(s.trim());
+    if (!m) return null;
+    const mo = m[2] ? +m[2] - 1 : 0;
+    return mo < 0 || mo > 11 ? null : +m[1] + mo / 12;
+  }
+  function fmtDate(s) {
+    if (!has(s)) return t(s || '—');
+    const m = /^(\d{4})(?:-(\d{1,2}))?$/.exec(s.trim());
+    return m ? (m[2] ? `${MON[+m[2] - 1] || ''} ${m[1]}` : m[1]) : esc(s);
+  }
+  const isCurrent = e => str(e.end).trim() === '';
+  const period = e => `${fmtDate(e.start)} – ${isCurrent(e) ? 'Present' : fmtDate(e.end)}`;
+  /** years from the earliest real start to now (internships excluded); null unless every role has real dates */
+  function yearsVerified() {
+    const roles = EXP.filter(e => !e.internship);
+    if (!roles.length) return null;
+    const ok = roles.every(e => parseYM(e.start) != null && (isCurrent(e) || parseYM(e.end) != null));
+    if (!ok) return null;
+    const first = Math.min(...roles.map(e => parseYM(e.start)));
+    const last = Math.max(...roles.map(e => (isCurrent(e) ? NOW : parseYM(e.end))));
+    return Math.max(0, Math.floor(last - first));
+  }
+
+  /* ---------- 3. Small building blocks ---------- */
+  let uid = 0;
+  /** collapsible item; open=true shows its body at first */
+  function acc(title, sub, body, open, cls) {
+    const id = 'acc-' + (++uid);
+    return `<div class="acc-item ${cls || ''}"><button class="acc-btn" type="button" aria-expanded="${open ? 'true' : 'false'}" aria-controls="${id}">
+      <span class="t"><b>${title}</b>${sub ? `<span>${sub}</span>` : ''}</span>${icon('chev', 'i chev')}</button>
+      <div class="acc-body" id="${id}"${open ? '' : ' hidden'}>${body}</div></div>`;
+  }
+  const win = (file, loc, inner) => `<div class="win"><div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="name">${esc(file)}</span><span class="loc">${esc(loc)}</span></div><div class="win-body">${inner}</div></div>`;
+  const linkBtn = (url, label, ic, cls, dl) => {
+    const u = safeUrl(url);
+    if (!u) return `<span class="btn ${cls || ''}" aria-disabled="true" title="Not configured yet">${icon(ic)}${esc(label)}</span>`;
+    const ext = /^https?:/i.test(u);
+    return `<a class="btn ${cls || ''}" href="${esc(u)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}${dl ? ' download' : ''}>${icon(ic)}${esc(label)}</a>`;
+  };
+  const realCount = (list, key) => list.filter(x => has(x[key])).length;
+
+  /* ---------- 4. Charts (inline SVG, built from the data) ---------- */
+  /** Horizontal career timeline. Illustrative layout while dates are placeholders. */
+  function chartTimeline() {
+    const rows = EXP.slice().reverse();      // oldest first
+    if (!rows.length) return '';
+    const spans = rows.map(e => ({ s: parseYM(e.start), e: isCurrent(e) ? NOW : parseYM(e.end) }));
+    const real = spans.every(p => p.s != null && p.e != null && p.e >= p.s);
+    let min, max;
+    if (real) { min = Math.floor(Math.min(...spans.map(p => p.s))); max = Math.ceil(Math.max(...spans.map(p => p.e))); if (max <= min) max = min + 1; }
+    else { rows.forEach((_, i) => { spans[i] = { s: i * 1.1, e: i * 1.1 + 1.6 }; }); min = 0; max = (rows.length - 1) * 1.1 + 1.6; }
+    const W = 320, L = 6, R = 6, top = 4, rh = 32, H = top + rows.length * rh + 22;
+    const x = v => L + (v - min) / (max - min) * (W - L - R);
+    let g = '';
+    for (let i = 0; i <= 4; i++) { const gx = L + i / 4 * (W - L - R); g += `<line class="grid" x1="${gx}" y1="${top}" x2="${gx}" y2="${H - 20}"/>`; }
+    rows.forEach((e, i) => {
+      const y = top + i * rh, x1 = x(spans[i].s), w = Math.max(6, x(spans[i].e) - x1), c = isCurrent(e) ? 'var(--emerald)' : 'var(--gold)';
+      const lbl = clip(`${plain(e.title)} · ${plain(e.company)}`, 48);
+      g += `<g><title>${esc(plain(e.title) + ' at ' + plain(e.company))}</title>
+        <text x="${L}" y="${y + 10}" style="fill:var(--text)">${esc(lbl)}</text>
+        <rect x="${x1}" y="${y + 15}" width="${w}" height="11" rx="3" style="fill:${c};stroke:${c}" fill-opacity=".25" stroke-opacity=".85"/></g>`;
+    });
+    g += `<line class="axis" x1="${L}" y1="${H - 20}" x2="${W - R}" y2="${H - 20}"/>`;
+    if (real) {
+      const step = Math.max(1, Math.ceil((max - min) / 5));
+      for (let yv = min; yv <= max; yv += step) g += `<text x="${x(yv)}" y="${H - 6}" text-anchor="${yv === min ? 'start' : yv + step > max ? 'end' : 'middle'}">${yv}</text>`;
+    } else g += `<text x="${W / 2}" y="${H - 6}" text-anchor="middle">dates not set: layout only</text>`;
+    return `<div class="chart-block"><div class="chart-title">Career timeline${real ? '' : '<span class="tag">Illustrative</span>'}</div>
+      <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Career timeline, ${rows.length} roles${real ? '' : ', illustrative layout because dates are not set'}">${g}</svg>
+      <p class="chart-cap">${real ? 'Bars span each role’s start and end dates.' : 'Role order is real; bar lengths are not. Set start and end dates to draw the true timeline.'}</p></div>`;
+  }
+
+  /** Bars: number of technologies listed per skill category (a count, never a proficiency). */
+  function chartSkills() {
+    if (!SKILLS.length) return '';
+    const rows = SKILLS.map(c => [c.category, arr(c.items).length]), total = rows.reduce((a, r) => a + r[1], 0);
+    const illus = anyPh(SKILLS.map(c => arr(c.items).map(i => i.name)));
+    const W = 320, rh = 20, H = rows.length * rh + 4, LW = 150, max = Math.max(...rows.map(r => r[1]), 1);
+    const g = rows.map(([name, n], i) => {
+      const y = i * rh + 2, w = (W - LW - 26) * n / max;
+      return `<g><title>${esc(name)}: ${n}</title><text x="0" y="${y + 12}">${esc(clip(name, 24))}</text>
+        <rect x="${LW}" y="${y + 3}" width="${Math.max(3, w)}" height="11" rx="2" style="fill:var(--bar-a)" fill-opacity=".9"/>
+        <text x="${LW + Math.max(3, w) + 6}" y="${y + 12}" style="fill:var(--text)">${n}</text></g>`;
+    }).join('');
+    return `<div class="chart-block"><div class="chart-title">Technical skill categories${illus ? '<span class="tag">Illustrative</span>' : ''}</div>
+      <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Technologies listed per category, ${total} in total">${g}</svg>
+      <p class="chart-cap">${total} technologies listed, by category: a count, not a proficiency score.${illus ? ' Placeholder entries are counted until real ones are added.' : ''}</p></div>`;
+  }
+
+  /** Bars: most-mentioned technologies across roles and projects; per-project counts while placeholders remain. */
+  function chartTech() {
+    const all = [...EXP.flatMap(e => arr(e.technologies)), ...PROJ.flatMap(p => arr(p.technologies))];
+    const real = all.length && !anyPh(all);
+    let rows, title, cap;
+    if (real) {
+      const m = new Map(); all.forEach(n => { const k = plain(n); m.set(k, (m.get(k) || 0) + 1); });
+      rows = [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 6);
+      title = 'Most-mentioned technologies'; cap = 'Number of roles and projects in this portfolio that list each technology.';
+    } else {
+      rows = PROJ.map((p, i) => [has(p.name) ? plain(p.name) : `Project ${i + 1}`, arr(p.technologies).length]);
+      title = 'Project overview'; cap = 'Technologies listed per project. Add real technologies to switch to a usage chart.';
+    }
+    if (!rows.length) return '';
+    const W = 320, rh = 22, H = rows.length * rh + 4, LW = 112, max = Math.max(...rows.map(r => r[1]), 1);
+    const g = rows.map(([name, n], i) => {
+      const y = i * rh + 2, w = (W - LW - 30) * n / max, c = 'var(--bar-b)';
+      return `<g><title>${esc(name)}: ${n}</title><text x="0" y="${y + 13}">${esc(clip(name, 17))}</text>
+        <rect x="${LW}" y="${y + 3}" width="${Math.max(3, w)}" height="13" rx="3" style="fill:${c}" fill-opacity=".85"/>
+        <text x="${LW + Math.max(3, w) + 6}" y="${y + 13}" style="fill:var(--text)">${n}</text></g>`;
+    }).join('');
+    return `<div class="chart-block"><div class="chart-title">${title}${real ? '' : '<span class="tag">Illustrative</span>'}</div>
+      <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}">${g}</svg><p class="chart-cap">${cap}</p></div>`;
+  }
+
+  /* ---------- 5. Dashboard ---------- */
+  function avatar() {
+    if (P.logo !== false) return `<div class="avatar medal" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" style="fill:rgba(var(--acc-rgb),.07);stroke:rgba(var(--acc-rgb),.22)" stroke-width="1.5"/>
+      <circle cx="32" cy="32" r="30" fill="none" style="stroke:var(--emerald)" stroke-width="2" stroke-dasharray="120 70" stroke-linecap="round" transform="rotate(-90 32 32)"/></svg><span class="logo-mark"></span></div>`;
+    const ini = has(P.name) ? P.name.trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase() : '';
+    return `<div class="avatar" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" style="fill:rgba(var(--acc-rgb),.07);stroke:rgba(var(--acc-rgb),.22)" stroke-width="2"/>
+      <circle cx="32" cy="32" r="29" fill="none" style="stroke:var(--emerald)" stroke-width="2.5" stroke-dasharray="118 64" stroke-linecap="round" transform="rotate(-90 32 32)"/>
+      <circle cx="32" cy="32" r="23" fill="none" stroke="rgba(170,190,215,.35)" stroke-width="1" stroke-dasharray="3 4"/></svg>${ini ? esc(ini) : icon('user')}</div>`;
+  }
+  function panelIdentity() {
+    return `<article class="panel gold" aria-labelledby="p-ident"><div class="ph-head"><h3 id="p-ident">Professional Identity</h3><span class="tag">id://profile</span></div>
+      <div class="ident">${avatar()}<div><p class="nm">${t(P.name)}</p><div class="role">${t(P.title)}</div>
+        <div class="loc">${icon('pin')}<span>${t(P.location)}</span></div></div></div>
+      ${has(P.availability) ? `<div class="avail"><i></i>${esc(P.availability)}</div>` : ''}
+      <p class="intro">${t(D.profile && D.profile.intro)}</p>
+      <div class="lbl-mini">Focus areas</div>${chips(D.profile && D.profile.focusAreas, 'gold')}
+      <div class="cta"><a class="btn gold" href="#resume">${icon('file')}Resume</a><a class="btn" href="#contact">${icon('mail')}Contact</a><a class="btn" href="#about">${icon('user')}About.exe</a></div>
+    </article>`;
+  }
+  function panelCareer() {
+    const yrs = yearsVerified(), roles = realCount(EXP, 'company'), projs = realCount(PROJ, 'name');
+    const ms = arr(D.milestones);
+    return `<article class="panel" aria-labelledby="p-career"><div class="ph-head"><h3 id="p-career">Career Overview</h3><a class="more" href="#career">Career.exe →</a></div>
+      <div class="stats">
+        <div class="stat"><b>${yrs == null ? '—' : yrs}</b><span>years${yrs == null ? ' · set dates' : ''}</span></div>
+        <div class="stat"><b>${roles || '—'}</b><span>roles</span></div>
+        <div class="stat"><b>${projs || '—'}</b><span>projects</span></div></div>
+      <div class="lbl-mini">Career flow · newest first</div>
+      <ol class="flow">${EXP.map((e, i) => `<li><button class="node${isCurrent(e) ? ' now' : ''}" type="button" data-role="${i}">
+        <b>${t(e.title)}${isCurrent(e) ? '<span class="badge">CURRENT</span>' : ''}</b><span>${t(e.company)} · ${period(e)}</span></button></li>`).join('')}</ol>
+      ${ms.length ? `<div class="lbl-mini" style="margin-top:14px">Key milestones</div><ul class="milestones">${ms.map(m => `<li><time>${t(m.date)}</time><span>${t(m.text)}</span></li>`).join('')}</ul>` : ''}
+    </article>`;
+  }
+  function panelArsenal() {
+    return `<article class="panel" aria-labelledby="p-arsenal"><div class="ph-head"><h3 id="p-arsenal">Technical Arsenal</h3><span class="tag">${SKILLS.length} categories</span><a class="more" href="#skills">Skills.exe →</a></div>
+      <div class="orbit" id="orbit" aria-hidden="true"><canvas></canvas><p class="hint">Drag to turn · select a technology to open it</p></div>
+      <div class="arsenal">${SKILLS.map((c, i) => `<button class="tile" type="button" data-skill="${i}" aria-label="Open ${esc(c.category)} in Skills.exe">
+        <span class="t-head"><span class="t-ico">${icon(c.icon || 'code')}</span><b>${esc(c.category)}</b><span class="count">${arr(c.items).length}</span></span>
+        ${chipSpans(arr(c.items).slice(0, 4).map(x => x.name))}</button>`).join('')}</div>
+      <p class="note">Select a category to explore it. No proficiency scores: each entry says where it is used.</p></article>`;
+  }
+  function panelCaps() {
+    return `<article class="panel gold" aria-labelledby="p-caps"><div class="ph-head"><h3 id="p-caps">Engineering Capabilities</h3></div>
+      <ul class="caps">${arr(D.capabilities).map(c => `<li class="cap"><div class="c-ico">${icon(c.icon || 'bolt')}</div><b>${esc(c.name)}</b><p>${t(c.text)}</p></li>`).join('')}</ul></article>`;
+  }
+  function panelAnalytics() {
+    return `<article class="panel" aria-labelledby="p-analytics"><div class="ph-head"><h3 id="p-analytics">Career Analytics</h3><span class="tag">from portfolio data</span></div>
+      ${chartTimeline()}${chartSkills()}${chartTech()}</article>`;
+  }
+  function panelActivity() {
+    const cur = EXP.find(isCurrent) || EXP[0];
+    const ach = EXP.flatMap(e => arr(e.achievements).map(a => `${t(a)} <span class="sub">· ${t(e.company)}</span>`));
+    return `<article class="panel gold" aria-labelledby="p-activity"><div class="ph-head"><h3 id="p-activity">Professional Activity</h3></div>
+      <div class="acc">
+        ${acc('Current responsibilities', cur ? `${t(cur.title)} · ${t(cur.company)}` : '', cur ? ul(cur.responsibilities) : '<p class="sub">No role yet.</p>', true, 'gold')}
+        ${acc('Engineering achievements', `${ach.length} listed`, ach.length ? `<ul>${ach.map(a => `<li>${a}</li>`).join('')}</ul>` : '<p class="sub">None listed yet.</p>')}
+        ${acc('Team collaboration', `${LEAD.length} areas`, `<ul>${LEAD.map(l => `<li><b>${esc(l.area)}:</b> ${t(l.summary)}</li>`).join('')}</ul><p><a href="#leadership">Open Leadership.exe →</a></p>`)}
+        ${acc('Selected project highlights', `${PROJ.length} projects`, `<ul>${PROJ.map((p, i) => `<li><button class="btn" style="min-height:0;padding:2px 8px;margin-right:6px" type="button" data-proj="${i}">open</button><b>${t(p.name)}</b>: ${t(p.outcome)}</li>`).join('')}</ul>`)}
+      </div></article>`;
+  }
+  function consoleHtml() {
+    const cmds = ['help', 'about', 'career', 'skills', 'projects', 'leadership', 'resume', 'contact', 'clear'];
+    return `<section class="term" id="term" aria-label="Command console">
+      <div class="term-bar">${icon('terminal')}<b>CONSOLE</b><span>type a command or search the portfolio</span></div>
+      <div class="term-out" id="term-out" role="log" aria-live="polite"></div>
+      <form class="term-in" id="term-form" autocomplete="off"><label for="term-input"><span class="full">guest@engineer-os</span>:~$</label>
+        <input id="term-input" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="help · skills · or search, e.g. a technology"></form>
+      <div class="term-chips" aria-label="Commands">${cmds.map(c => `<button type="button" data-cmd="${c}">${c}</button>`).join('')}</div></section>`;
+  }
+  function renderDashboard() {
+    $('#app-dashboard').innerHTML = `<h2 class="sr-only" id="h-dashboard" tabindex="-1">Dashboard</h2>
+      <nav class="launcher" aria-label="Applications">${APPS.slice(1).map(a => `<a class="launch" href="#${a.id}"><span class="ico">${icon(a.icon)}</span><b>${a.file}</b></a>`).join('')}</nav>
+      <div class="dash">
+        <div class="col c1">${panelIdentity()}${panelCareer()}</div>
+        <div class="col c2">${panelArsenal()}${panelCaps()}</div>
+        <div class="col c3">${panelAnalytics()}${panelActivity()}</div>
+        <div class="span-all" id="term-home">${consoleHtml()}</div>
+      </div>`;
+  }
+
+  /* ---------- 6. Apps ---------- */
+  function renderAbout() {
+    const a = D.about || {};
+    $('#app-about').innerHTML = win('About.exe', '~/home/about', `
+      <h2 id="h-about" tabindex="-1">About Me</h2><p class="lead">${t(a.introduction)}</p>
+      <div class="grid2" style="margin-top:16px">
+        <article class="panel gold"><div class="ph-head"><h3>Engineering philosophy</h3></div><p>${t(a.philosophy)}</p></article>
+        <article class="panel"><div class="ph-head"><h3>Profile</h3></div><dl class="kv">
+          <dt>Name</dt><dd>${t(P.name)}</dd><dt>Title</dt><dd>${t(P.title)}</dd><dt>Location</dt><dd>${t(P.location)}</dd>
+          ${has(P.availability) ? `<dt>Status</dt><dd>${esc(P.availability)}</dd>` : ''}</dl>
+          <div class="lbl-mini">Focus areas</div>${chips(D.profile && D.profile.focusAreas, 'gold')}</article>
+        <article class="panel"><div class="ph-head"><h3>Background</h3></div><p>${t(a.background)}</p></article>
+        <article class="panel gold"><div class="ph-head"><h3>Career objectives</h3></div>${ul(a.objectives)}</article>
+        ${arr(D.education).length ? `<article class="panel"><div class="ph-head"><h3>Education</h3></div>${arr(D.education).map(e => `<p style="margin-bottom:4px"><b>${t(e.degree)}</b></p>
+          <p class="sub" style="margin-bottom:4px">${[e.school, e.period].filter(Boolean).map(t).join(' · ')}</p>${e.details ? `<p class="note" style="margin:0 0 10px">${t(e.details)}</p>` : ''}`).join('')}
+          ${arr(D.languages).length ? `<div class="lbl-mini">Languages</div>${chips(D.languages)}` : ''}</article>` : ''}
+        ${arr(D.certifications).length ? `<article class="panel gold"><div class="ph-head"><h3>Certifications and awards</h3></div><ul class="milestones" style="border:0;margin:0;padding:0">
+          ${arr(D.certifications).map(c => `<li><time>${c.year ? t(c.year) : '—'}</time><span>${t(c.name)} <span class="sub">· ${t(c.issuer)}</span></span></li>`).join('')}</ul></article>` : ''}
+      </div>
+      <div class="cta"><a class="btn" href="#career">${icon('briefcase')}Career.exe</a><a class="btn" href="#skills">${icon('cpu')}Skills.exe</a><a class="btn gold" href="#resume">${icon('file')}Resume</a></div>`);
+  }
+  function renderCareer() {
+    const ms = arr(D.milestones);
+    $('#app-career').innerHTML = win('Career.exe', '~/home/career', `
+      <h2 id="h-career" tabindex="-1">Career</h2><p class="sub">Newest first. Select a role to see responsibilities, technologies and achievements.</p>
+      <div class="toolbar"><button class="btn" type="button" data-expand="all">Expand all</button><button class="btn" type="button" data-expand="none">Collapse all</button></div>
+      <ol class="timeline">${EXP.map((e, i) => `<li id="role-${i}" class="${isCurrent(e) ? 'now' : ''}">${acc(
+        `${t(e.title)} · ${t(e.company)}${isCurrent(e) ? ' <span class="chip gold" style="font-size:10.5px;padding:0 7px;vertical-align:2px">Current</span>' : ''}`,
+        `${period(e)} · ${t(e.location)}`,
+        `<p>${t(e.summary)}</p>
+         <dl class="role-meta"><div><dt>Company</dt><dd>${t(e.company)}</dd></div><div><dt>Job title</dt><dd>${t(e.title)}</dd></div><div><dt>Dates</dt><dd>${period(e)}</dd></div></dl>
+         <div class="sec-lbl">Responsibilities</div>${ul(e.responsibilities)}
+         <div class="sec-lbl">Technologies</div>${chips(e.technologies)}
+         <div class="sec-lbl">Achievements</div>${ul(e.achievements)}`,
+        isCurrent(e) || (i === 0 && !EXP.some(isCurrent)), isCurrent(e) ? 'gold' : '')}</li>`).join('')}</ol>
+      ${ms.length ? `<article class="panel gold" style="margin-top:6px"><div class="ph-head"><h3>Key milestones</h3></div><ul class="milestones" style="border:0;margin:0;padding:0">${ms.map(m => `<li><time>${t(m.date)}</time><span>${t(m.text)}</span></li>`).join('')}</ul></article>` : ''}`);
+  }
+  function renderSkills() {
+    $('#app-skills').innerHTML = win('Skills.exe', '~/home/skills', `
+      <h2 id="h-skills" tabindex="-1">Technical Skills</h2><p class="sub">Choose a category. Each technology shows where it is used; there are no self-rated scores.</p>
+      <div class="skills-x">
+        <div class="tabs" role="tablist" aria-label="Skill categories">${SKILLS.map((c, i) => `<button class="tab" role="tab" type="button" id="tab-${i}" data-tab="${i}"
+          aria-controls="skill-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${icon(c.icon || 'code')}<span>${esc(c.category)}</span><span class="n">${arr(c.items).length}</span></button>`).join('')}</div>
+        <div class="panel" role="tabpanel" id="skill-panel" aria-labelledby="tab-0" tabindex="0"></div>
+      </div>`);
+    selectSkill(0, false);
+  }
+  /** roles and projects whose technology list names this skill (case-insensitive) */
+  function usedIn(name) {
+    if (!has(name)) return [];
+    const k = plain(name).toLowerCase(), hit = list => arr(list).some(x => plain(x).toLowerCase() === k);
+    return [...EXP.filter(e => hit(e.technologies)).map(e => `${plain(e.title)} · ${plain(e.company)}`),
+            ...PROJ.filter(p => hit(p.technologies)).map(p => `Project: ${plain(p.name)}`)];
+  }
+  let skillIdx = 0;
+  function selectSkill(i, focusTab) {
+    if (!SKILLS.length) return;
+    skillIdx = (i + SKILLS.length) % SKILLS.length;
+    $$('#app-skills [role="tab"]').forEach((b, j) => { b.setAttribute('aria-selected', j === skillIdx); b.tabIndex = j === skillIdx ? 0 : -1; });
+    const c = SKILLS[skillIdx], pnl = $('#skill-panel');
+    pnl.setAttribute('aria-labelledby', 'tab-' + skillIdx);
+    pnl.innerHTML = `<div class="ph-head"><h3>${esc(c.category)}</h3><span class="tag">${arr(c.items).length} listed</span></div>
+      <ul class="skill-grid">${arr(c.items).map(s => { const u = usedIn(s.name); return `<li class="skill"><b>${t(s.name)}</b><p>${t(s.note)}</p>
+        ${u.length ? `<p class="note">Used in: ${u.map(esc).join('; ')}</p>` : ''}</li>`; }).join('')}</ul>`;
+    if (focusTab) $('#tab-' + skillIdx).focus();
+  }
+  function renderProjects() {
+    $('#app-projects').innerHTML = win('Projects.exe', '~/home/projects', `
+      <h2 id="h-projects" tabindex="-1">Projects</h2><p class="sub">Non-confidential summaries only: no employer code, private architecture or business data.</p>
+      <div class="proj-grid">${PROJ.map((p, i) => `<article class="panel proj${i % 2 ? ' gold' : ''}">
+        <h3>${t(p.name)}</h3><p class="tagline">${t(p.tagline)}</p>
+        <dl><dt>Problem</dt><dd>${t(p.problem)}</dd><dt>Outcome</dt><dd>${t(p.outcome)}</dd></dl>
+        ${chips(p.technologies)}
+        <div class="actions"><button class="btn solid" type="button" data-proj="${i}">${icon('external')}Details</button>
+          ${safeUrl(p.repoUrl) ? linkBtn(p.repoUrl, 'Code', 'github') : ''}${safeUrl(p.demoUrl) ? linkBtn(p.demoUrl, 'Demo', 'globe') : ''}</div>
+      </article>`).join('')}</div>`);
+  }
+  function projectDetail(i) {
+    const p = PROJ[i]; if (!p) return '';
+    return `<h2 id="h-proj" style="font-size:21px;margin-bottom:4px">${t(p.name)}</h2><p class="sub">${t(p.tagline)}</p>
+      <div class="grid2" style="margin-top:12px">
+        <div class="panel"><div class="ph-head"><h3>Problem</h3></div><p>${t(p.problem)}</p></div>
+        <div class="panel"><div class="ph-head"><h3>Solution</h3></div><p>${t(p.solution)}</p></div>
+        <div class="panel gold"><div class="ph-head"><h3>My contribution</h3></div><p>${t(p.contribution)}</p></div>
+        <div class="panel gold"><div class="ph-head"><h3>Outcome</h3></div><p>${t(p.outcome)}</p></div></div>
+      <div class="sec-lbl">Technologies</div>${chips(p.technologies)}
+      <div class="cta">${linkBtn(p.repoUrl, 'Source code', 'github')}${linkBtn(p.demoUrl, 'Live demo', 'globe')}</div>`;
+  }
+  function renderLeadership() {
+    $('#app-leadership').innerHTML = win('Leadership.exe', '~/home/leadership', `
+      <h2 id="h-leadership" tabindex="-1">Leadership and Collaboration</h2><p class="sub">How I work with and for the people around me.</p>
+      <div class="lead-grid">${LEAD.map((l, i) => `<article class="panel lead-card${i % 3 === 1 ? '' : ' gold'}">
+        <div class="l-ico">${icon(l.icon || 'users')}</div><h3>${esc(l.area)}</h3><p>${t(l.summary)}</p>
+        ${arr(l.examples).length ? `<div class="sec-lbl">Examples</div>${ul(l.examples)}` : ''}</article>`).join('')}</div>`);
+  }
+  /** One-page web résumé, built only from the PORTFOLIO data. */
+  function cvHtml() {
+    const link = k => { const u = safeUrl(P[k]); return u && /^https?:/i.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, ''))}</a>` : ''; };
+    const contact = [has(P.location) ? esc(P.location) : '', has(P.email) ? `<a href="mailto:${esc(P.email.trim())}">${esc(P.email.trim())}</a>` : '',
+      link('linkedin'), link('github'), link('website')].filter(Boolean).join(' · ');
+    const list = xs => arr(xs).length ? `<ul>${arr(xs).map(x => `<li>${t(x)}</li>`).join('')}</ul>` : '';
+    const job = e => `<div class="job"><div class="job-h"><b>${t(e.title)}</b><span class="when">${period(e)}</span></div>
+      <div class="org">${t(e.company)}${has(e.location) ? ' · ' + esc(e.location) : ''}</div>
+      ${has(e.summary) ? `<p style="margin-top:4px">${t(e.summary)}</p>` : ''}${list(e.responsibilities)}${list(e.achievements)}
+      ${arr(e.technologies).length ? `<div class="tech"><b>Technologies:</b> ${arr(e.technologies).map(esc).join(', ')}</div>` : ''}</div>`;
+    const proj = q => `<div class="job"><div class="job-h"><b>${t(q.name)}</b></div>${has(q.tagline) ? `<div class="org">${t(q.tagline)}</div>` : ''}
+      ${has(q.outcome) ? `<p style="margin-top:4px">${t(q.outcome)}</p>` : ''}
+      ${arr(q.technologies).length ? `<div class="tech"><b>Technologies:</b> ${arr(q.technologies).map(esc).join(', ')}</div>` : ''}</div>`;
+    const edu = arr(D.education), certs = arr(D.certifications), langs = arr(D.languages);
+    return `<article class="cv" id="cv-doc" aria-label="Résumé">
+      <header class="cv-head"><h1>${t(P.name)}</h1><div class="cv-role">${t(P.title)}</div>${contact ? `<div class="cv-contact">${contact}</div>` : ''}</header>
+      ${has(D.profile && D.profile.intro) ? `<h2>Summary</h2><p>${t(D.profile.intro)}</p>` : ''}
+      ${SKILLS.length ? `<h2>Technical skills</h2><dl class="skills-dl">${SKILLS.map(c => `<dt>${esc(c.category)}</dt><dd>${arr(c.items).map(x => esc(plain(x.name))).join(', ')}</dd>`).join('')}</dl>` : ''}
+      ${EXP.length ? `<h2>Experience</h2>${EXP.map(job).join('')}` : ''}
+      ${PROJ.length ? `<h2>Selected projects</h2>${PROJ.map(proj).join('')}` : ''}
+      ${edu.length ? `<h2>Education</h2>${edu.map(e => `<div class="job"><div class="job-h"><b>${t(e.degree)}</b><span class="when">${t(e.period)}</span></div>
+        ${has(e.school) ? `<div class="org">${t(e.school)}</div>` : ''}${has(e.details) ? `<div class="tech">${t(e.details)}</div>` : ''}</div>`).join('')}` : ''}
+      ${certs.length ? `<h2>Certifications and awards</h2><ul>${certs.map(c => `<li>${t(c.name)}${has(c.issuer) ? ' · ' + t(c.issuer) : ''}${has(c.year) ? ' (' + esc(c.year) + ')' : ''}</li>`).join('')}</ul>` : ''}
+      ${langs.length ? `<h2>Languages</h2><p>${langs.map(x => t(x)).join(' · ')}</p>` : ''}
+    </article>`;
+  }
+  function renderResume() {
+    const u = safeUrl(P.resumeUrl), pdf = (label, ic, dl) => linkBtn(u, label, ic, '', dl).replace('<a ', '<a data-pdf ');
+    $('#app-resume').innerHTML = win('Resume.pdf', '~/home/documents', `
+      <h2 id="h-resume" tabindex="-1">Resume</h2>
+      <p class="sub">A one-page résumé built from this portfolio. Print it, or choose "Save as PDF" in the print window to download it.</p>
+      <div class="cv-tools" id="resume-actions">
+        <button class="btn solid" type="button" data-print>${icon('print')}Print / Save as PDF</button>
+        <a class="btn gold not-cv" href="#cv">${icon('external')}Full-page view</a>
+        <a class="btn cv-only" href="#resume">${icon('home')}Back to portfolio</a>
+        ${u ? pdf('Download PDF file', 'download', true) + pdf('Open PDF file', 'external') + `<span class="file-status" id="resume-status"><i></i><span>Configured</span></span>` : ''}
+      </div>
+      ${cvHtml()}`);
+    checkResume();
+  }
+  /** When served over http(s), confirm the resume file exists; never claim it does when it does not. */
+  function checkResume() {
+    const u = safeUrl(P.resumeUrl), st = $('#resume-status');
+    if (!u || !st || !/^https?:$/.test(location.protocol) || typeof fetch !== 'function') return;
+    const set = (cls, txt) => { st.className = 'file-status ' + cls; st.querySelector('span').textContent = txt; };
+    fetch(u, { method: 'HEAD', cache: 'no-store' }).then(r => {
+      if (r.ok) set('ok', 'Available');
+      else { set('bad', `Not found (HTTP ${r.status})`); $$('#resume-actions a[data-pdf]').forEach(a => { a.outerHTML = `<span class="btn" aria-disabled="true">${a.innerHTML}</span>`; }); }
+    }).catch(() => set('', 'Configured (could not verify)'));
+  }
+  function renderContact() {
+    const c = D.contact || {}, email = has(P.email) ? P.email.trim() : '', phone = has(P.phone) ? P.phone.trim() : '';
+    const card = (ic, name, val, action, extra) => `<li><article class="panel c-card"><div class="c-top"><span class="c-ico">${icon(ic)}</span><h3 style="font-size:14.5px">${name}</h3></div>
+      <div class="val">${val || '<span class="sub">Not configured yet</span>'}</div><div class="row">${action}${extra || ''}</div></article></li>`;
+    const host = u => { try { return new URL(u).host + new URL(u).pathname.replace(/\/$/, ''); } catch (e) { return u; } };
+    $('#app-contact').innerHTML = win('Contact.exe', '~/home/contact', `
+      <h2 id="h-contact" tabindex="-1">${esc(c.headline || 'Contact')}</h2><p class="lead">${t(c.note)}</p>
+      <ul class="contact-list" style="margin-top:16px">
+        ${card('mail', 'Email', email ? esc(email) : '', linkBtn(email ? 'mailto:' + email : '', 'Send email', 'mail', 'solid'),
+          email ? `<button class="btn" type="button" data-copy="${esc(email)}">${icon('copy')}Copy</button>` : '')}
+        ${card('linkedin', 'LinkedIn', has(P.linkedin) ? esc(host(P.linkedin)) : '', linkBtn(P.linkedin, 'Open LinkedIn', 'external'))}
+        ${card('github', 'GitHub', has(P.github) ? esc(host(P.github)) : '', linkBtn(P.github, 'Open GitHub', 'external'))}
+        ${phone ? card('phone', 'Phone', esc(phone), linkBtn('tel:' + phone.replace(/[^\d+]/g, ''), 'Call', 'phone')) : ''}
+        ${has(P.website) ? card('globe', 'Website', esc(host(P.website)), linkBtn(P.website, 'Open website', 'external')) : ''}
+        ${card('pin', 'Location', t(P.location), '')}
+      </ul>`);
+  }
+
+  /* ---------- 7. Navigation ---------- */
+  let current = null;
+  const os = $('#os');
+  function renderNav() {
+    $('#nav').innerHTML = APPS.map((a, i) => `<li><a href="#${a.id}" data-app="${a.id}" title="${esc(a.label)} (Alt+${i + 1})">${icon(a.icon)}<span class="lbl">${esc(a.label)}</span>${i ? `<span class="file">${esc(a.file)}</span>` : ''}</a></li>`).join('');
+  }
+  function setCv(on) {
+    document.body.classList.toggle('cv-mode', on);
+    if (on) document.title = (has(P.name) ? P.name + ' · ' : '') + 'Résumé';
+  }
+  function show(id, focus) {
+    const app = appById(id); if (!app) return;
+    if (document.body.classList.contains('cv-mode')) { setCv(false); document.title = (id === 'dashboard' ? '' : app.title + ' · ') + (has(P.name) ? P.name + ' · ' : '') + 'Portfolio'; }
+    if (current !== id) {
+      APPS.forEach(a => { $('#app-' + a.id).hidden = a.id !== id; });
+      $$('#nav a').forEach(a => { if (a.dataset.app === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      $('#sec-title').textContent = app.title;
+      $('#sec-path').textContent = '~/' + (id === 'dashboard' ? 'dashboard' : app.file);
+      document.title = (id === 'dashboard' ? '' : app.title + ' · ') + (has(P.name) ? P.name + ' · ' : '') + 'Portfolio';
+      $('#main').scrollTop = 0; if (window.scrollY) window.scrollTo(0, 0);
+      current = id;
+    }
+    setDrawer(false);
+    if (focus) { const h = $('#h-' + id); if (h) h.focus({ preventScroll: true }); }
+  }
+  function go(id, focus = true) {
+    if (!appById(id)) return;
+    if (location.hash !== '#' + id) { try { history.pushState(null, '', '#' + id); } catch (e) { location.hash = id; return; } }
+    show(id, focus);
+  }
+  const openCv = () => { show('resume', false); setCv(true); window.scrollTo(0, 0); const d = $('#cv-doc'); if (d) { d.tabIndex = -1; d.focus({ preventScroll: true }); } };
+  const fromHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if (id === 'cv') openCv(); else if (appById(id)) show(id, true); else if (!location.hash) show('dashboard', true); };
+  window.addEventListener('hashchange', fromHash);
+  window.addEventListener('popstate', fromHash);
+
+  function setDrawer(open) {
+    os.classList.toggle('nav-open', open);
+    $('#menu-btn').setAttribute('aria-expanded', open);
+    $('#menu-btn').setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    if (open) { const a = $('#nav a[aria-current]') || $('#nav a'); a && a.focus(); }
+  }
+
+  function openRole(i) {
+    go('career', false);
+    const li = $('#role-' + i); if (!li) return;
+    const b = $('.acc-btn', li); toggleAcc(b, true);
+    li.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    b.focus({ preventScroll: true });
+  }
+  function toggleAcc(btn, force) {
+    const open = force == null ? btn.getAttribute('aria-expanded') !== 'true' : force;
+    btn.setAttribute('aria-expanded', open);
+    const body = document.getElementById(btn.getAttribute('aria-controls')); if (body) body.hidden = !open;
+  }
+
+  /* ---------- 8. Modal windows ---------- */
+  const modal = $('#modal');
+  let lastFocus = null, termInModal = false;
+  function openModal(name, loc, html, node) {
+    lastFocus = document.activeElement;
+    $('#modal-name').textContent = name; $('#modal-loc').textContent = loc;
+    const body = $('#modal-body'); body.innerHTML = html || '';
+    if (node) body.appendChild(node);
+    modal.hidden = false;
+    const f = node ? $('#term-input') : $('#modal-close'); f && f.focus();
+  }
+  function closeModal() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    if (termInModal) { $('#term-home').appendChild($('#term')); termInModal = false; }
+    if (lastFocus && document.contains(lastFocus) && lastFocus.offsetParent !== null) lastFocus.focus();
+  }
+  function openProject(i) { if (PROJ[i]) openModal('Projects.exe', `~/projects/${i + 1}`, projectDetail(i)); }
+  function openConsole() {
+    if (current === 'dashboard' && !termInModal && window.innerWidth > 720) {
+      $('#term').scrollIntoView({ block: 'nearest' }); $('#term-input').focus(); return;
+    }
+    if (!termInModal) { termInModal = true; openModal('console.sh', '~/bin', '', $('#term')); }
+  }
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  $('#modal-close').addEventListener('click', closeModal);
+  modal.addEventListener('keydown', e => {           // keep Tab inside the window
+    if (e.key !== 'Tab') return;
+    const f = $$('a[href],button:not([disabled]),input,[tabindex="0"]', modal).filter(x => x.offsetParent !== null);
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+
+  /* ---------- 9. Console: commands and search ---------- */
+  const history_ = []; let hIdx = 0;
+  const out = () => $('#term-out');
+  function print(html, cls) { const d = document.createElement('div'); if (cls) d.className = cls; d.innerHTML = html; out().appendChild(d); out().scrollTop = out().scrollHeight; }
+  const NAV_CMDS = {
+    about: 'Professional introduction and philosophy', career: 'Career timeline, role by role', skills: 'Technical skills by category',
+    projects: 'Project case studies', leadership: 'Leadership and collaboration', resume: 'Open or download the resume', contact: 'Email, LinkedIn and GitHub',
+    dashboard: 'Back to the dashboard'
+  };
+  const CMDS = {
+    help() {
+      print('Commands (click one, or type it):');
+      Object.keys(NAV_CMDS).forEach(k => print(`  <button class="lnk" type="button" data-cmd="${k}">${k.padEnd(11)}</button> ${esc(NAV_CMDS[k])}`));
+      print(`  <button class="lnk" type="button" data-cmd="whoami">whoami     </button> Name, title and location`);
+      print(`  <button class="lnk" type="button" data-cmd="ls">ls         </button> List the apps`);
+      print(`  <button class="lnk" type="button" data-cmd="clear">clear      </button> Clear this console`);
+      print('  anything else searches skills, roles and projects, e.g. "search sql"', 'muted');
+    },
+    clear() { out().innerHTML = ''; },
+    whoami() { print(`${t(P.name)} · ${t(P.title)} · ${t(P.location)}`); },
+    ls() { print(APPS.slice(1).map(a => `<button class="lnk" type="button" data-cmd="${a.id}">${esc(a.file)}</button>`).join('   ')); },
+    home() { CMDS.dashboard(); }
+  };
+  Object.keys(NAV_CMDS).forEach(k => {
+    CMDS[k] = () => {
+      const a = appById(k);
+      if (k === 'resume' && !safeUrl(P.resumeUrl)) print('Resume.pdf: no file configured yet. Opening the Resume app.', 'muted');
+      else print(`launching ${esc(a.file)} …`, 'muted');
+      if (termInModal) closeModal();
+      go(k);
+    };
+  });
+  function searchIndex() {
+    const idx = [];
+    SKILLS.forEach((c, i) => { idx.push({ text: c.category, label: `Skill category: ${c.category}`, act: `data-skill="${i}"` });
+      arr(c.items).forEach(s => idx.push({ text: `${s.name} ${s.note} ${c.category}`, label: `Skill: ${plain(s.name)} (${c.category})`, act: `data-skill="${i}"` })); });
+    EXP.forEach((e, i) => idx.push({ text: `${e.title} ${e.company} ${e.summary} ${arr(e.technologies).join(' ')} ${arr(e.responsibilities).join(' ')} ${arr(e.achievements).join(' ')}`,
+      label: `Role: ${plain(e.title)} · ${plain(e.company)}`, act: `data-role="${i}"` }));
+    PROJ.forEach((p, i) => idx.push({ text: `${p.name} ${p.tagline} ${p.problem} ${p.solution} ${arr(p.technologies).join(' ')} ${p.outcome}`,
+      label: `Project: ${plain(p.name)}`, act: `data-proj="${i}"` }));
+    LEAD.forEach(l => idx.push({ text: `${l.area} ${l.summary} ${arr(l.examples).join(' ')}`, label: `Leadership: ${l.area}`, act: 'data-cmd="leadership"' }));
+    arr(D.capabilities).forEach(c => idx.push({ text: `${c.name} ${c.text}`, label: `Capability: ${c.name}`, act: 'data-cmd="dashboard"' }));
+    return idx;
+  }
+  function search(q) {
+    const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const hits = searchIndex().filter(x => terms.every(w => x.text.toLowerCase().includes(w)));
+    if (!hits.length) { print(`no match for "${esc(q)}". Type <button class="lnk" type="button" data-cmd="help">help</button> for commands.`, 'err'); return; }
+    print(`${hits.length} result${hits.length > 1 ? 's' : ''} for "${esc(q)}":`);
+    hits.slice(0, 8).forEach(h => print(`  <button class="lnk" type="button" ${h.act}>${esc(h.label)}</button>`));
+    if (hits.length > 8) print(`  … ${hits.length - 8} more. Refine the search.`, 'muted');
+  }
+  function run(raw) {
+    const line = str(raw).trim(); if (!line) return;
+    history_.push(line); hIdx = history_.length;
+    print(`<span class="cmd">$ ${esc(line)}</span>`);
+    const [cmd, ...rest] = line.split(/\s+/), k = cmd.toLowerCase().replace(/\.(exe|pdf)$/, '');
+    if (k === 'search' || k === 'find') { rest.length ? search(rest.join(' ')) : print('usage: search <words>', 'err'); return; }
+    if (k === 'open' && rest.length) { return run(rest.join(' ')); }
+    if (Object.prototype.hasOwnProperty.call(CMDS, k) && !rest.length) { CMDS[k](); return; }
+    search(line);
+  }
+  function wireConsole() {
+    print('Portfolio console. Type <button class="lnk" type="button" data-cmd="help">help</button>, click a command below, or type any word to search.', 'muted');
+    $('#term-form').addEventListener('submit', e => { e.preventDefault(); const i = $('#term-input'); run(i.value); i.value = ''; });
+    $('#term-input').addEventListener('keydown', e => {
+      if (e.key === 'ArrowUp' && history_.length) { e.preventDefault(); hIdx = Math.max(0, hIdx - 1); e.target.value = history_[hIdx]; }
+      else if (e.key === 'ArrowDown' && history_.length) { e.preventDefault(); hIdx = Math.min(history_.length, hIdx + 1); e.target.value = history_[hIdx] || ''; }
+    });
+  }
+
+  /* ---------- 10. Global events ---------- */
+  let toastT = 0;
+  function toast(msg) { const el = $('#toast'); el.textContent = msg; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 2200); }
+  function copy(text) {
+    const done = () => toast('Copied: ' + text);
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, () => fallback());
+    else fallback();
+    function fallback() { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast('Copy failed: select the address instead'); } ta.remove(); }
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('button, a'); if (!el) return;
+    if (el.matches('.acc-btn')) return toggleAcc(el);
+    if (el.dataset.cmd) { if (!el.closest('.term-out, .term-chips')) return; e.preventDefault(); run(el.dataset.cmd); if (!termInModal) $('#term-input').focus({ preventScroll: true }); return; }
+    if (el.dataset.role != null) { if (termInModal) closeModal(); return openRole(+el.dataset.role); }
+    if (el.dataset.skill != null) { if (termInModal) closeModal(); go('skills'); return selectSkill(+el.dataset.skill, true); }
+    if (el.dataset.proj != null) { if (termInModal) closeModal(); return openProject(+el.dataset.proj); }
+    if (el.dataset.tab != null) return selectSkill(+el.dataset.tab, true);
+    if (el.dataset.copy) return copy(el.dataset.copy);
+    if (el.hasAttribute('data-print')) return window.print();
+    if (el.dataset.expand) return $$('#app-career .acc-btn').forEach(b => toggleAcc(b, el.dataset.expand === 'all'));
+    if (el.matches('[aria-disabled="true"]')) { e.preventDefault(); return; }
+    const href = el.getAttribute('href');      // in-page app links: route without reloading
+    if (href && href[0] === '#' && appById(href.slice(1))) { e.preventDefault(); if (!modal.hidden) closeModal(); go(href.slice(1)); }
+  });
+  // Arrow keys move between skill tabs (WAI-ARIA tabs pattern)
+  document.addEventListener('keydown', e => {
+    const tab = e.target.closest && e.target.closest('[role="tab"]');
+    if (tab) {
+      const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (k) { e.preventDefault(); selectSkill(skillIdx + k, true); return; }
+      if (e.key === 'Home') { e.preventDefault(); selectSkill(0, true); return; }
+      if (e.key === 'End') { e.preventDefault(); selectSkill(SKILLS.length - 1, true); return; }
+    }
+    if (e.key === 'Escape') { if (!modal.hidden) closeModal(); else if (os.classList.contains('nav-open')) { setDrawer(false); $('#menu-btn').focus(); } return; }
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); openConsole(); return; }
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+    if (e.altKey && !e.ctrlKey && !e.metaKey && /^Digit[1-8]$/.test(e.code)) { e.preventDefault(); go(APPS[+e.code.slice(5) - 1].id); return; }
+    if (!typing && e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); openConsole(); }
+  });
+  $('#menu-btn').addEventListener('click', () => setDrawer(!os.classList.contains('nav-open')));
+  $('#scrim').addEventListener('click', () => setDrawer(false));
+  $('#term-btn').addEventListener('click', openConsole);
+  $('.skip').addEventListener('click', e => { e.preventDefault(); const h = $('#h-' + current) || $('#main'); h.focus(); });
+
+
+  /* ---------- 10b. 3D touches: skill orbit, pointer light, card tilt (no libraries) ---------- */
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  const FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  const mk = (tag, cls) => { const e = document.createElement(tag); e.className = cls; e.setAttribute('aria-hidden', 'true'); return e; };
+
+  /** Skill orbit: every technology on a Fibonacci sphere, drawn in perspective on a 2D canvas. */
+  function initOrbit() {
+    const wrap = $('#orbit'), cv = wrap && wrap.querySelector('canvas'), g = cv && cv.getContext && cv.getContext('2d');
+    if (!g) { if (wrap) wrap.hidden = true; return; }
+    const items = [];
+    SKILLS.forEach((c, ci) => arr(c.items).forEach(x => { if (has(x.name)) items.push({ name: plain(x.name), cat: ci }); }));
+    const N = items.length; if (!N) { wrap.hidden = true; return; }
+    const GA = Math.PI * (3 - Math.sqrt(5));
+    items.forEach((it, i) => { const y = 1 - (i + .5) / N * 2, r = Math.sqrt(1 - y * y), th = i * GA; it.x = Math.cos(th) * r; it.y = y; it.z = Math.sin(th) * r; });
+    const seen = new Set(), links = [];      // a faint mesh: each point to its three nearest neighbours
+    items.forEach((a, i) => items.map((b, j) => [j, (a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2]).filter(q => q[0] !== i)
+      .sort((u, v) => u[1] - v[1]).slice(0, 3).forEach(([j]) => { const k = i < j ? i + '-' + j : j + '-' + i; if (!seen.has(k)) { seen.add(k); links.push([i, j]); } }));
+    const SPIN = RM.matches ? 0 : .14;       // radians per second; none with reduced motion
+    let C = {};
+    const readColours = () => { const cs = getComputedStyle(document.documentElement);
+      C = { acc: cs.getPropertyValue('--acc-rgb').trim() || '138,180,248', warm: cs.getPropertyValue('--warm-rgb').trim() || '242,184,128',
+        text: document.documentElement.getAttribute('data-theme') === 'meadow' ? '29,43,54' : '230,234,240', warmHex: cs.getPropertyValue('--emerald').trim() || '#f2b880' }; };
+    readColours();
+    document.addEventListener('themechange', () => { readColours(); draw(performance.now()); });
+    let W = 0, H = 0, dpr = 1, ry = .5, rx = -.28, vy = 0, drag = null, hover = -1, raf = 0, last = 0, visible = true, pts = [];
+    const ring = (tilt, rad) => { const out = []; for (let k = 0; k <= 96; k++) { const a = k / 96 * Math.PI * 2; out.push([Math.cos(a) * rad, Math.sin(a) * rad * Math.sin(tilt), Math.sin(a) * rad * Math.cos(tilt)]); } return out; };
+    const RINGS = [ring(1.18, 1.24), ring(-.62, 1.4)];
+    function project(x, y, z, R, ox, oy) {
+      const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+      const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y2 = y * cx - z1 * sx, z2 = y * sx + z1 * cx, f = 3.4, k = f / (f - z2);
+      return { X: ox + x1 * R * k, Y: oy + y2 * R * k, z: z2 };
+    }
+    function drawRing(pts3, R, ox, oy, front, alpha, dash) {
+      g.setLineDash(dash || []); g.lineWidth = 1;
+      for (let k = 1; k < pts3.length; k++) {
+        const a = project(...pts3[k - 1], R, ox, oy), b = project(...pts3[k], R, ox, oy);
+        if ((a.z + b.z > 0) !== front) continue;
+        g.strokeStyle = `rgba(${C.acc},${alpha * (front ? 1 : .45)})`; g.beginPath(); g.moveTo(a.X, a.Y); g.lineTo(b.X, b.Y); g.stroke();
+      }
+      g.setLineDash([]);
+    }
+    function draw(now) {
+      if (!W) return;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      const R = Math.min(W * .42, H * .36), ox = W / 2, oy = H / 2 - 6;
+      const core = g.createRadialGradient(ox, oy, 0, ox, oy, R * 1.1);
+      core.addColorStop(0, `rgba(${C.acc},.16)`); core.addColorStop(1, `rgba(${C.acc},0)`);
+      g.fillStyle = core; g.beginPath(); g.arc(ox, oy, R * 1.1, 0, Math.PI * 2); g.fill();
+      drawRing(RINGS[0], R, ox, oy, false, .35); drawRing(RINGS[1], R, ox, oy, false, .22, [3, 5]);
+      pts = items.map((it, i) => Object.assign(project(it.x, it.y, it.z, R, ox, oy), { i }));
+      g.lineWidth = 1;
+      links.forEach(([a, b]) => { const d = (pts[a].z + pts[b].z + 2) / 4; g.strokeStyle = `rgba(${C.acc},${.04 + .16 * d})`; g.beginPath(); g.moveTo(pts[a].X, pts[a].Y); g.lineTo(pts[b].X, pts[b].Y); g.stroke(); });
+      const hc = hover >= 0 ? items[hover].cat : -1;
+      [...pts].sort((a, b) => a.z - b.z).forEach(q => {
+        const d = (q.z + 1) / 2, it = items[q.i], hot = it.cat === hc;
+        g.fillStyle = hot ? `rgba(${C.warm},${.5 + .5 * d})` : `rgba(${C.acc},${.25 + .75 * d})`;
+        g.beginPath(); g.arc(q.X, q.Y, (hot ? 1.6 : 1.2) + 2.2 * d, 0, Math.PI * 2); g.fill();
+        if (d > .6 || q.i === hover) {
+          g.font = `${q.i === hover ? 600 : 400} ${Math.round(10 + 3 * d)}px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`;
+          g.fillStyle = q.i === hover ? C.warmHex : hot ? `rgba(${C.warm},${(d - .6) / .4})` : `rgba(${C.text},${.85 * (d - .6) / .4})`;
+          g.fillText(it.name, q.X + 6, q.Y + 4);
+        }
+      });
+      drawRing(RINGS[0], R, ox, oy, true, .35); drawRing(RINGS[1], R, ox, oy, true, .22, [3, 5]);
+      const sa = ((now || 0) / 1000 * (SPIN ? .5 : 0)) % (Math.PI * 2), r0 = RINGS[0];   // a small satellite on the inner ring
+      const s3 = r0[Math.floor(sa / (Math.PI * 2) * 96) % 96], sp = project(...s3, R, ox, oy);
+      g.fillStyle = `rgba(${C.warm},${sp.z > 0 ? .95 : .4})`; g.beginPath(); g.arc(sp.X, sp.Y, 2.6, 0, Math.PI * 2); g.fill();
+    }
+    function frame(t) {
+      raf = 0; const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+      if (!drag) { ry += (SPIN + vy) * dt; vy *= Math.pow(.04, dt); if (Math.abs(vy) < .01) vy = 0; }
+      draw(t); schedule();
+    }
+    function schedule() {
+      if (raf) return;
+      if (visible && !document.hidden && (SPIN || vy || drag)) raf = requestAnimationFrame(frame); else last = 0;
+    }
+    function size() {
+      const r = wrap.getBoundingClientRect(); if (!r.width) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2); W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); draw(performance.now());
+    }
+    function pick(e) {
+      const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = -1, bd = 16 * 16;
+      pts.forEach(q => { if (q.z < -.2) return; const d = (q.X - x) ** 2 + (q.Y - y) ** 2; if (d < bd) { bd = d; best = q.i; } });
+      return best;
+    }
+    cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, moved: 0, t: performance.now() }; vy = 0; wrap.classList.add('drag'); try { cv.setPointerCapture(e.pointerId); } catch (_) {} schedule(); });
+    cv.addEventListener('pointermove', e => {
+      if (drag) {
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y, now = performance.now(), dt = Math.max(16, now - drag.t) / 1000;
+        drag.moved += Math.abs(dx) + Math.abs(dy); drag.x = e.clientX; drag.y = e.clientY; drag.t = now;
+        ry += dx * .009; rx = Math.max(-1, Math.min(1, rx + dy * .006)); vy = RM.matches ? 0 : Math.max(-3, Math.min(3, dx * .009 / dt));
+        if (!raf) draw(now);
+        return;
+      }
+      const h = pick(e); if (h !== hover) { hover = h; wrap.classList.toggle('hot', h >= 0); if (!raf) draw(performance.now()); }
+    });
+    const end = e => {
+      if (!drag) return; const click = drag.moved < 6; drag = null; wrap.classList.remove('drag');
+      if (click && e.type === 'pointerup') { const h = pick(e); if (h >= 0) { go('skills'); selectSkill(items[h].cat, true); return; } }
+      schedule();
+    };
+    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+    cv.addEventListener('pointerleave', () => { if (hover >= 0 && !drag) { hover = -1; wrap.classList.remove('hot'); if (!raf) draw(performance.now()); } });
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; if (visible) { if (!W) size(); schedule(); } }).observe(wrap);
+    if ('ResizeObserver' in window) new ResizeObserver(size).observe(wrap); else addEventListener('resize', size);
+    document.addEventListener('visibilitychange', schedule);
+    size(); schedule();
+  }
+
+  /** Mouse only: a soft light and grid highlight under the pointer, a trailing ring, and 3D tilt on cards. */
+  function initPointerFx() {
+    if (!FINE.matches || RM.matches) return;
+    document.documentElement.classList.add('fx');
+    const spot = mk('div', 'fx-spot'), grid = mk('div', 'fx-grid'), ring = mk('div', 'fx-cursor');
+    document.body.append(spot, grid, ring);
+    $$('.launch, .tile, .cap, .skill, .proj, .lead-card, .c-card, .avatar.medal').forEach(e => e.classList.add('tilt'));
+    let mx = innerWidth / 2, my = innerHeight / 3, cx = mx, cy = my, raf = 0, tilted = null;
+    const untilt = () => { if (tilted) { tilted.style.transform = ''; tilted.classList.remove('tilting'); tilted = null; } };
+    function loop() {
+      raf = 0; cx += (mx - cx) * .22; cy += (my - cy) * .22;
+      ring.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;
+      if (Math.abs(mx - cx) + Math.abs(my - cy) > .4) raf = requestAnimationFrame(loop);
+    }
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      mx = e.clientX; my = e.clientY; ring.classList.add('on');
+      for (const l of [spot, grid]) { l.style.setProperty('--mx', mx + 'px'); l.style.setProperty('--my', my + 'px'); }
+      ring.classList.toggle('hot', !!e.target.closest('a, button, input, [role="tab"], .orbit'));
+      const t = e.target.closest('.tilt');
+      if (t !== tilted) untilt();
+      if (t) {
+        const r = t.getBoundingClientRect(), px = (mx - r.left) / r.width, py = (my - r.top) / r.height, k = r.width > 340 ? 2.5 : 7;
+        t.style.transform = `perspective(900px) rotateX(${((.5 - py) * k).toFixed(2)}deg) rotateY(${((px - .5) * k).toFixed(2)}deg)`;
+        t.style.setProperty('--gx', (px * 100).toFixed(1) + '%'); t.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+        t.classList.add('tilting'); tilted = t;
+      }
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+    document.addEventListener('mouseout', e => { if (!e.relatedTarget) { ring.classList.remove('on'); untilt(); } });
+    addEventListener('pointerdown', () => ring.classList.add('down'), { passive: true });
+    addEventListener('pointerup', () => ring.classList.remove('down'), { passive: true });
+    addEventListener('blur', untilt);
+  }
+
+  /* ---------- 10c. Theme: Slate (dark) and Meadow (light, natural colours) ---------- */
+  function applyThemeUi() {
+    const m = document.documentElement.getAttribute('data-theme') === 'meadow', b = $('#theme-btn');
+    b.setAttribute('aria-label', m ? 'Switch to dark theme (Slate)' : 'Switch to light theme (Meadow)'); b.title = b.getAttribute('aria-label');
+    b.querySelector('use').setAttribute('href', m ? '#i-moon' : '#i-sun');
+    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', m ? '#dff0fb' : '#0e1318');
+    const cs = document.querySelector('meta[name="color-scheme"]'); if (cs) cs.setAttribute('content', m ? 'light' : 'dark');
+  }
+  function setTheme(th) {
+    document.documentElement.setAttribute('data-theme', th);
+    try { localStorage.setItem('stn-theme', th); } catch (e) {}
+    applyThemeUi(); document.dispatchEvent(new Event('themechange'));
+  }
+  $('#theme-btn').addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') === 'meadow' ? 'slate' : 'meadow'));
+  applyThemeUi();
+
+  /* ---------- 11. Start ---------- */
+  renderNav(); renderDashboard(); renderAbout(); renderCareer(); renderSkills(); renderProjects(); renderLeadership(); renderResume(); renderContact();
+  wireConsole();
+  if (has(P.name)) { $('#brand-name').textContent = plain(P.name); $('.brand').setAttribute('aria-label', plain(P.name) + ': home'); }
+  $('#brand-sub').textContent = has(P.title) ? plain(P.title) : 'Portfolio';
+  if (P.logo === false) os.classList.add('no-logo');
+  initOrbit(); initPointerFx();
+  if (has(P.availability)) $('#status-txt').textContent = P.availability.length > 26 ? 'AVAILABLE' : P.availability.toUpperCase();
+  const start = decodeURIComponent(location.hash.slice(1));
+  if (start === 'cv') openCv(); else show(appById(start) ? start : 'dashboard', false);
+
+  // Test hook (read-only helpers for tests/os.js)
+  window.__os = { go, run, selectSkill, openProject, openConsole, closeModal, get current() { return current; }, get skill() { return skillIdx; }, get termInModal() { return termInModal; }, setTheme };
+})();
+</script>
+</body>
+</html>
